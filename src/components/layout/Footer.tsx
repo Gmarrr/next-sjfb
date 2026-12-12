@@ -4,7 +4,7 @@ import { LegalLink } from './LegalModals';
 import { telHref } from '@/components/ui/RichTitle';
 import type { Content } from '@/lib/content/schema';
 
-// Ported from components/footer.php (Shop link removed; Sustainability + Blogs added to Explore).
+// Ported from components/footer.php (Shop link removed; Blogs added to Explore).
 export default function Footer({ site }: { site: Content<'site'> }) {
   return (
     <>

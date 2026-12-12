@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import Lightbox from '@/components/layout/Lightbox';
 import EventCard from '@/components/events/EventCard';
 import YearMarquee from '@/components/events/YearMarquee';
-import SubscribeForm from '@/components/events/SubscribeForm';
+import { CtaBand, PageHero, SectionHeading } from '@/components/ui/Premium';
 import { getAnnouncementEvent, getExternalEvents, getPublishedEvents } from '@/lib/queries';
 import { fmtLong, fmtMonthYear, todayManila } from '@/lib/format';
 import { getContent } from '@/lib/content/get';
@@ -34,24 +34,12 @@ export default async function EventsPage() {
       <div className="px-4"><Breadcrumbs items={[{ label: 'Events', href: '/events' }]} alwaysShow /></div>
 
       {/* PAGE HERO */}
-      <section id="page-hero" className="relative flex h-[clamp(220px,30vw,360px)] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400 px-6 text-center">
-        <div className="relative z-10 max-w-2xl" data-aos="fade-up">
-          <span className="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-bold tracking-widest uppercase bg-orange-600 text-white mb-3">{c.heroBadge}</span>
-          <h1 className="font-display text-[clamp(1.75rem,5vw,3.25rem)] font-bold text-white leading-tight mb-3 drop-shadow-lg">{c.heroTitle}</h1>
-          <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-[42ch] mx-auto">
-            {c.heroText}
-          </p>
-        </div>
-      </section>
+      <PageHero eyebrow={c.heroBadge} title={c.heroTitle} text={c.heroText} image="/assets/images/Events2025/YE25_1.jpg" />
 
       {/* EVENTS */}
-      <section className="py-20 bg-slate-50" id="upcoming-events">
+      <section className="py-20 md:py-24 bg-white" id="upcoming-events">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12" data-aos="fade-up">
-            <span className="before:content-[''] before:block before:w-8 before:h-0.5 before:bg-orange-400 inline-flex items-center justify-center gap-2 mb-3 text-xs font-bold uppercase tracking-[0.15em] text-orange-600">{c.eventsEyebrow}</span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-gray-900">{c.eventsTitle}</h2>
-            <p className="text-gray-500 mt-3 max-w-xl mx-auto">{c.eventsText}</p>
-          </div>
+          <SectionHeading eyebrow={c.eventsEyebrow} title={c.eventsTitle} text={c.eventsText} center className="mb-14" />
 
           {events.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -60,67 +48,70 @@ export default async function EventsPage() {
           ) : (
             <div className="text-center py-16" data-aos="fade-up">
               <span className="inline-flex items-center justify-center size-16 rounded-full bg-orange-50 mb-4">
-                <svg className="size-8 text-orange-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                <svg aria-hidden="true" className="size-8 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
               </span>
-              <h3 className="text-lg font-semibold text-gray-800">No events at the moment</h3>
-              <p className="mt-2 text-sm text-gray-500">Check back soon or subscribe below for updates.</p>
+              <h3 className="text-lg font-semibold text-slate-900">No events at the moment</h3>
+              <p className="mt-2 text-sm text-slate-600">Check back soon for our next gathering.</p>
             </div>
           )}
         </div>
       </section>
 
-      {/* COMPANY ACTIVITIES + EXTERNAL PARTICIPATION */}
-      <section className="py-20 bg-slate-50" id="participation">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div data-aos="fade-up">
-              <span className="before:content-[''] before:block before:w-8 before:h-0.5 before:bg-orange-400 inline-flex items-center gap-2 mb-3 text-xs font-bold uppercase tracking-[0.15em] text-orange-600">Internal Engagement</span>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-4">{c.activitiesTitle}</h2>
-              <p className="text-gray-500 mb-6 leading-relaxed">
-                {c.activitiesText}
-              </p>
-              <ul className="space-y-3">
-                {c.activities.map((a, i) => {
-                  const st = ACTIVITY_STYLE[i % ACTIVITY_STYLE.length];
-                  return (
-                    <li key={a.title} className="flex items-start gap-3 bg-white rounded-xl border border-gray-100 p-4 shadow-sm">
-                      <span className={`inline-flex items-center justify-center size-9 rounded-lg ${st.bg} ${st.fg} shrink-0`}>
-                        <svg className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d={st.path} /></svg>
-                      </span>
-                      <div>
-                        <p className="font-bold text-gray-900 text-sm">{a.title}</p>
-                        <p className="text-gray-500 text-sm">{a.desc}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+      {/* COMPANY ACTIVITIES */}
+      <section className="py-20 md:py-24 bg-orange-50/60 border-y border-orange-100" id="participation">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-12 lg:grid-cols-[1fr_1.15fr] items-start">
+          <SectionHeading eyebrow="Internal Engagement" title={c.activitiesTitle} text={c.activitiesText} />
+          <ul className="grid gap-4 sm:grid-cols-1" data-aos="fade-up" data-aos-delay="100">
+            {c.activities.map((a, i) => {
+              const st = ACTIVITY_STYLE[i % ACTIVITY_STYLE.length];
+              return (
+                <li key={a.title} className="flex items-start gap-4 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-[0_8px_24px_-18px_rgba(15,23,42,.35)]">
+                  <span className="inline-flex items-center justify-center size-11 rounded-xl bg-grad-orange text-white shadow-md shadow-orange-500/25 shrink-0">
+                    <svg aria-hidden="true" className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d={st.path} /></svg>
+                  </span>
+                  <div>
+                    <p className="font-bold text-slate-900">{a.title}</p>
+                    <p className="text-slate-600 text-sm mt-0.5 leading-relaxed">{a.desc}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
-            <div data-aos="fade-up" data-aos-delay="100">
-              <span className="before:content-[''] before:block before:w-8 before:h-0.5 before:bg-orange-400 inline-flex items-center gap-2 mb-3 text-xs font-bold uppercase tracking-[0.15em] text-orange-600">Industry Presence</span>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-4">{c.externalTitle}</h2>
-              <p className="text-gray-500 mb-6 leading-relaxed">
-                {c.externalText}
-              </p>
-              {extEvents.length > 0 ? (
-                <div className="space-y-4">
-                  {extEvents.map((p) => (
-                    <Link key={p.event_id} href={`/events/${p.event_slug}`} className="block bg-white rounded-xl border border-gray-100 p-5 shadow-sm hover:shadow-md transition-shadow">
-                      <div className="flex items-center justify-between gap-3 mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wide text-orange-600">{p.event_category}</span>
-                        <span className="text-xs text-gray-500">{fmtMonthYear(p.event_date)}</span>
-                      </div>
-                      <h3 className="font-display font-bold text-gray-900 mb-1">{p.event_title}</h3>
-                      <p className="text-gray-500 text-sm">{p.event_excerpt ?? ''}</p>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-gray-500 text-sm italic">Industry participation events will appear here.</p>
-              )}
-            </div>
+      {/* EXTERNAL PARTICIPATION */}
+      <section className="relative overflow-hidden py-20 md:py-24 bg-brand-hero text-white" id="external">
+        <div aria-hidden="true" className="absolute inset-0 bg-wave-lines" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="Industry Presence" title={c.externalTitle} text={c.externalText} dark className="mb-12" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {c.externalItems.map((it, i) => (
+              <div key={it.title} className="rounded-2xl border border-white/40 bg-white/15 p-6 backdrop-blur-sm" data-aos="fade-up" data-aos-delay={i * 80}>
+                <span className="font-display text-3xl font-bold text-amber-100">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-3 font-bold text-white">{it.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/90">{it.desc}</p>
+              </div>
+            ))}
           </div>
+
+          {extEvents.length > 0 && (
+            <div className="mt-12" data-aos="fade-up">
+              <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white/85">Recent industry events</h3>
+              <div className="grid gap-4 md:grid-cols-3">
+                {extEvents.map((p) => (
+                  <Link key={p.event_id} href={`/events/${p.event_slug}`} className="group block rounded-2xl bg-white p-5 text-slate-900 transition hover:-translate-y-0.5 hover:shadow-xl">
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-orange-600">{p.event_category}</span>
+                      <span className="text-xs text-slate-500">{fmtMonthYear(p.event_date)}</span>
+                    </div>
+                    <p className="font-display text-lg font-bold group-hover:text-orange-600 transition-colors">{p.event_title}</p>
+                    {p.event_excerpt && <p className="mt-1 text-sm text-slate-600 line-clamp-2">{p.event_excerpt}</p>}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -136,7 +127,7 @@ export default async function EventsPage() {
                 <p className="font-bold text-gray-900 mb-1">Event Announcement</p>
                 <p className="text-gray-600 text-sm leading-relaxed">
                   Registration for <strong>{ann.event_title}</strong> closes <strong>{fmtLong(ann.event_rsvp_deadline)}</strong>.
-                  Schedules are subject to change — please check this page or subscribe below for the latest updates.
+                  Schedules are subject to change — please check this page for the latest updates.
                 </p>
               </div>
             </div>
@@ -145,32 +136,22 @@ export default async function EventsPage() {
       )}
 
       {/* GALLERY (MARQUEE) */}
-      <section className="relative overflow-hidden bg-slate-50 py-20" id="gallery">
-        <div className="pointer-events-none absolute -top-16 -right-20 w-96 h-96 rounded-full bg-orange-500/5 blur-3xl" aria-hidden="true" />
+      <section className="relative overflow-hidden bg-white py-20 md:py-24" id="gallery">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12" data-aos="fade-up">
-            <span className="before:content-[''] before:block before:w-8 before:h-0.5 before:bg-orange-400 inline-flex items-center justify-center gap-2 mb-3 text-xs font-bold uppercase tracking-[0.15em] text-orange-600">Through the Years</span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-gray-900">{c.galleryTitle}</h2>
-            <p className="text-gray-500 mt-3 max-w-xl mx-auto">{c.galleryText}</p>
-          </div>
+          <SectionHeading eyebrow="Through the Years" title={c.galleryTitle} text={c.galleryText} center className="mb-12" />
         </div>
         <YearMarquee gallery={c.gallery} />
       </section>
 
-      {/* CTA / SUBSCRIBE */}
-      <section className="relative py-20 bg-amber-50 overflow-hidden border-y border-amber-100">
-        <div className="absolute -top-16 left-4 text-[14rem] font-display text-orange-600/5 pointer-events-none select-none" aria-hidden="true">&ldquo;</div>
-        <div className="relative z-10 max-w-3xl mx-auto px-6 text-center" data-aos="fade-up">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-gray-800 mb-4">{c.subscribeTitle}</h2>
-          <p className="text-gray-600 mb-6 leading-relaxed">
-            {c.subscribeText}
-          </p>
-          <SubscribeForm />
-          <p className="text-xs text-gray-500 mt-4">
-            Or <Link href="/contact" className="text-orange-600 font-semibold hover:underline">contact us directly</Link> to RSVP for our next event.
-          </p>
-        </div>
-      </section>
+      {/* CTA */}
+      <CtaBand
+        eyebrow={c.ctaEyebrow}
+        title={c.ctaTitle}
+        text={c.ctaText}
+        image="/assets/images/contents/about_6.jpg"
+        primary={{ label: c.ctaPrimary, href: '/contact?tab=career' }}
+        secondary={{ label: c.ctaSecondary, href: '/contact' }}
+      />
     </>
   );
 }

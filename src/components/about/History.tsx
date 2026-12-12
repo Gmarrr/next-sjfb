@@ -124,10 +124,10 @@ export default function History({ c }: { c: Content<'about'> }) {
 
             <div className="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-20 items-start">
 
-              {/* Text column, laid out as a timeline: 1979 → Today */}
+              {/* Text column, laid out as a timeline: founding → Today */}
               <div className="relative pl-9 border-l-2 border-dashed border-orange-200" data-aos="fade-right" data-aos-duration="800">
 
-                {/* Marker: 1979 */}
+                {/* Marker: founding year */}
                 <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-grad ring-4 ring-white shadow-[0_2px_8px_rgba(249,115,22,.4)]" aria-hidden="true"></div>
                 <span className="ff-display italic text-orange-500 text-sm tracking-wide">{c.storyYear}</span>
 

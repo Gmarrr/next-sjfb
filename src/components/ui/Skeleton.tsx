@@ -42,12 +42,12 @@ export function SkCard({ imageClass = 'h-48' }: { imageClass?: string }) {
   );
 }
 
-/** Orange gradient page hero used on Services/Contact/Events. */
-export function SkOrangeHero({ height = 'h-[clamp(220px,30vw,360px)]' }: { height?: string }) {
+/** Navy page hero placeholder used on Services/Contact/Events/Blogs. */
+export function SkOrangeHero({ height = 'h-[360px] md:h-[420px]' }: { height?: string }) {
   return (
-    <section className={`relative ${height} w-full bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400 flex items-center justify-center px-6`}>
+    <section className={`relative ${height} w-full bg-brand-hero flex items-center justify-center px-6`}>
       <div className="w-full max-w-2xl flex flex-col items-center gap-4">
-        <Sk tone="orange" className="h-6 w-36 rounded-full" />
+        <Sk tone="orange" className="h-4 w-36 rounded-full" />
         <Sk tone="orange" className="h-10 sm:h-12 w-3/4" />
         <Sk tone="orange" className="h-4 w-2/3" />
         <Sk tone="orange" className="h-4 w-1/2" />

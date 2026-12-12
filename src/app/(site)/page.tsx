@@ -8,6 +8,7 @@ import { mediaUrl } from '@/lib/supabase';
 import { fmtShort, truncate } from '@/lib/format';
 import { getContent } from '@/lib/content/get';
 import RichTitle from '@/components/ui/RichTitle';
+import { Eyebrow } from '@/components/ui/Premium';
 
 export const revalidate = 300; // refresh Supabase content every 5 minutes
 
@@ -51,17 +52,14 @@ export default async function HomePage() {
       </div>
 
       {/* EXPLORE / ABOUT */}
-      <section className="relative overflow-hidden bg-gray-200" id="explore-more">
+      <section className="relative overflow-hidden bg-orange-50" id="explore-more">
         <Explore c={c} />
       </section>
 
       {/* COMPANY OVERVIEW */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-6 text-center" data-aos="fade-up">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-600 text-[.7rem] font-bold uppercase tracking-widest mb-5">
-            <span className="animate-pulse-dot w-2 h-2 rounded-full bg-orange-500 shrink-0" />
-            {c.overviewBadge}
-          </span>
+          <Eyebrow center>{c.overviewBadge}</Eyebrow>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
             <RichTitle text={c.overviewTitle} hl="bg-grad-orange bg-clip-text text-transparent" />
           </h2>
@@ -78,10 +76,7 @@ export default async function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-10" data-aos="fade-up">
               <div>
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 border border-orange-200 text-orange-600 text-[.68rem] font-bold uppercase tracking-widest mb-3">
-                  <span className="animate-pulse-dot w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0" />
-                  {c.blogsBadge}
-                </span>
+                <Eyebrow>{c.blogsBadge}</Eyebrow>
                 <h2 className="font-display text-2xl lg:text-3xl font-bold text-slate-900">{c.blogsTitle}</h2>
               </div>
               <Link href="/blogs" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700 transition-colors">
@@ -95,7 +90,7 @@ export default async function HomePage() {
                 <Link
                   key={blog.blog_id}
                   href={`/blogs/${blog.blog_slug}`}
-                  className="group flex flex-col bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300"
+                  className="group flex flex-col bg-white rounded-3xl shadow-sm shadow-orange-900/5 border border-slate-200/70 overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-900/10 transition-all duration-300"
                   data-aos="fade-up"
                   data-aos-delay={idx * 80}
                 >
@@ -103,7 +98,7 @@ export default async function HomePage() {
                     {blog.blog_featured_image ? (
                       <img src={mediaUrl(blog.blog_featured_image)} alt={blog.blog_title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                     ) : (
-                      <div className="w-full h-full bg-grad-orange flex items-center justify-center">
+                      <div className="w-full h-full bg-brand-hero flex items-center justify-center">
                         <span className="text-white text-3xl font-bold font-display">SJ</span>
                       </div>
                     )}
@@ -132,7 +127,7 @@ export default async function HomePage() {
       {/* CTA BANNER */}
       <div className="relative overflow-hidden shadow-lg" data-aos="fade-up">
         <img src={mediaUrl(c.ctaImage)} alt="St. Joseph Fish Brokerage operations" loading="lazy" className="absolute inset-0 w-full h-full object-cover z-0" />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-black/30" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-900/95 via-slate-900/75 to-slate-900/40" />
         <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center space-y-7">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-white text-[.7rem] font-bold uppercase tracking-widest">
             <span className="animate-pulse-dot w-2 h-2 rounded-full bg-orange-400 shrink-0" />

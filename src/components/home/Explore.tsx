@@ -95,7 +95,7 @@ export default function Explore({ c }: { c: Content<'home'> }) {
 
             {/* Center text block */}
             <div className="relative z-30 text-center max-w-lg px-6" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="150">
-              <div className="inline-flex mb-5 items-center justify-center size-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 shadow-lg shadow-orange-500/30 rotate-6">
+              <div className="inline-flex mb-5 items-center justify-center size-14 rounded-2xl bg-grad-orange ring-4 ring-orange-100 shadow-lg shadow-orange-900/20 rotate-6">
                 <svg className="size-7 text-white -rotate-6 icon icon-tabler icons-tabler-outline icon-tabler-fish-christianity" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                   <path d="M22 7s-5.646 10 -12.308 10c-3.226 .025 -6.194 -1.905 -7.692 -5c1.498 -3.095 4.466 -5.025 7.692 -5c6.662 0 12.308 10 12.308 10" />
@@ -115,7 +115,7 @@ export default function Explore({ c }: { c: Content<'home'> }) {
           {/* ── MOBILE / TABLET: heading first, then a scrollable photo strip ── */}
           <div className="lg:hidden">
             <div className="text-center max-w-xl mx-auto" data-aos="fade-up" data-aos-duration="700">
-              <div className="inline-flex mb-4 items-center justify-center size-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 shadow-lg shadow-orange-500/30 rotate-6">
+              <div className="inline-flex mb-4 items-center justify-center size-12 rounded-2xl bg-grad-orange ring-4 ring-orange-100 shadow-lg shadow-orange-900/20 rotate-6">
                 <svg className="size-6 text-white -rotate-6 icon icon-tabler icons-tabler-outline icon-tabler-fish-christianity" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                   <path d="M22 7s-5.646 10 -12.308 10c-3.226 .025 -6.194 -1.905 -7.692 -5c1.498 -3.095 4.466 -5.025 7.692 -5c6.662 0 12.308 10 12.308 10" />

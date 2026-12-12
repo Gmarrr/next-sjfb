@@ -13,6 +13,8 @@
   --color-orange-600: #c93c00;
   --color-orange-700: #a83300;
 
+  
+
   --animate-fade-up-1: fade-up 0.7s ease 0.35s forwards;
   --animate-fade-up-2: fade-up 0.8s ease 0.5s forwards;
   --animate-fade-up-3: fade-up 0.7s ease 0.68s forwards;
@@ -39,6 +41,20 @@
     0%, 100% { opacity: 0.8; transform: scaleY(1); }
     50% { opacity: 0.25; transform: scaleY(0.55); }
   }
+}
+
+/* St. Joseph brand-orange backdrop for page heroes and feature bands */
+@utility bg-brand-hero {
+  background-color: #ea580c;
+  background-image:
+    radial-gradient(ellipse 60% 75% at 92% 0%, rgba(253,186,116,.55), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(251,146,60,.45), transparent 60%),
+    linear-gradient(150deg, #f26a1b 0%, #ea580c 60%, #e2540a 100%);
+}
+
+/* Fine line texture used on orange hero sections */
+@utility bg-wave-lines {
+  background-image: repeating-radial-gradient(circle at 100% 120%, rgba(255,255,255,.045) 0 1px, transparent 1px 28px);
 }
 
 /* Button gradient: same brand orange, deep enough that white button text passes WCAG AA */

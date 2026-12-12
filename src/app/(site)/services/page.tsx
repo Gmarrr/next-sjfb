@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import EmojiIcon from '@/components/ui/EmojiIcon';
-import Link from 'next/link';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import MarketTabs, { type MarketView } from '@/components/services/MarketTabs';
+import { CtaBand, PageHero, SectionHeading } from '@/components/ui/Premium';
 import { getMarkets } from '@/lib/queries';
 import { mediaUrl } from '@/lib/supabase';
 import { getContent } from '@/lib/content/get';
-import RichTitle from '@/components/ui/RichTitle';
 
 export const revalidate = 300;
 
@@ -39,7 +38,7 @@ export default async function ServicesPage() {
     mainImage: mediaUrl(m.main_image),
     gallery: (Array.isArray(m.gallery_images) ? m.gallery_images : []).filter(Boolean).map((g) => mediaUrl(g)),
     mapUrl: mapUrlFrom(m.map_embed),
-    accent: m.accent_color || '#ea580c',
+    tag: m.tag ?? '',
     products: Array.isArray(m.products_available) ? m.products_available : [],
     team: (m.market_members ?? []).map((t) => ({ name: t.member_name, position: t.position ?? '', image: mediaUrl(t.image_url) })),
   }));
@@ -49,50 +48,32 @@ export default async function ServicesPage() {
       <div className="px-4"><Breadcrumbs items={[{ label: 'Services', href: '/services' }]} /></div>
 
       {/* HERO */}
-      <section className="relative overflow-hidden pt-32 pb-24 bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400">
-        <div className="hero-fish-pattern absolute inset-0" />
-        <div className="absolute -top-[30%] -right-[10%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,.06)_0%,transparent_70%)] pointer-events-none" />
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center text-white">
-          <div data-aos="fade-up" data-aos-duration="700">
-            <span className="block mb-4 text-xs font-bold tracking-widest uppercase text-white">{c.heroEyebrow}</span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold mb-6">
-              <RichTitle text={c.heroTitle} hl="text-amber-100" />
-            </h1>
-            <p className="text-lg text-white/75 max-w-2xl mx-auto leading-relaxed mb-8">
-              {c.heroText}
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center text-sm text-white/60">
-              {c.heroPills.map(({ icon, label }) => (
-                <span key={label} className="inline-flex items-center gap-2 py-2 px-3.5 rounded-full bg-white/10 border border-white/15 text-white text-sm font-medium"><EmojiIcon emoji={icon} className="size-4 text-orange-300" />{label}</span>
-              ))}
-            </div>
-          </div>
+      <PageHero eyebrow={c.heroEyebrow} title={c.heroTitle} text={c.heroText} image="/assets/images/contents/hero_banner1.jpg">
+        <div className="flex flex-wrap gap-3 justify-center">
+          {c.heroPills.map(({ icon, label }) => (
+            <span key={label} className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-white/15 border border-white/30 text-white text-sm font-medium backdrop-blur"><EmojiIcon emoji={icon} className="size-4 text-amber-100" />{label}</span>
+          ))}
         </div>
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" className="w-full block mt-12"><path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z" fill="white" /></svg>
-        </div>
-      </section>
+      </PageHero>
 
       {/* MARKET TABS + PANELS */}
-      <section id="market-tabs" className="py-16 bg-white scroll-mt-24">
-        <div className="max-w-6xl mx-auto px-6">
+      <section id="market-tabs" className="py-20 md:py-24 bg-white scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="Our Ports" title={'Four Ports, [One Standard of Freshness]'} text="Choose a port to see what we trade there, its markets and the team on the ground." center className="mb-12" />
           <MarketTabs markets={markets} />
         </div>
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="py-20 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12" data-aos="fade-up">
-            <span className="before:content-[''] before:block before:w-6 before:h-0.5 before:bg-orange-600 inline-flex items-center justify-center gap-2 mb-3 text-xs font-bold uppercase tracking-[0.12em] text-orange-600">{c.whyEyebrow}</span>
-            <h2 className="font-display text-3xl font-bold text-gray-900">{c.whyTitle}</h2>
-          </div>
+      <section className="py-20 md:py-24 bg-orange-50/60 border-y border-orange-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow={c.whyEyebrow} title={c.whyTitle} center className="mb-12" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {c.why.map(({ icon, title, desc }) => (
-              <div key={title} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg" data-aos="fade-up">
-                <div className="mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600 ring-1 ring-orange-100"><EmojiIcon emoji={icon} className="size-6" /></div>
-                <h3 className="font-bold text-gray-900 mb-2">{title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{desc}</p>
+            {c.why.map(({ icon, title, desc }, i) => (
+              <div key={title} className="group rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_12px_32px_-22px_rgba(15,23,42,.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(15,23,42,.45)]" data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
+                <div className="mb-5 inline-flex size-12 items-center justify-center rounded-2xl bg-grad-orange text-white shadow-md shadow-orange-500/25 transition-colors "><EmojiIcon emoji={icon} className="size-6" /></div>
+                <h3 className="font-display text-xl font-bold text-slate-900 mb-2">{title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
@@ -100,16 +81,7 @@ export default async function ServicesPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400">
-        <div className="max-w-2xl mx-auto px-6 text-center text-white" data-aos="fade-up">
-          <h2 className="font-display text-3xl font-bold mb-4">{c.ctaTitle}</h2>
-          <p className="text-white/70 mb-5 leading-relaxed">{c.ctaText}</p>
-          <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-white py-3 px-8 font-bold text-orange-600 shadow-lg transition-all hover:-translate-y-0.5 hover:bg-gray-100">
-            <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            {c.ctaButton}
-          </Link>
-        </div>
-      </section>
+      <CtaBand title={c.ctaTitle} text={c.ctaText} image="/assets/images/contents/hero_banner2.jpg" primary={{ label: c.ctaButton, href: '/contact' }} secondary={{ label: 'See Our Ports', href: '/services#market-tabs' }} />
     </>
   );
 }

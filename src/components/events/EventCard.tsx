@@ -9,19 +9,19 @@ export default function EventCard({ e, idx }: { e: EventRow; idx: number }) {
   return (
     <Link
       href={`/events/${e.event_slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-[5px] hover:shadow-xl"
+      className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,.04),0_12px_32px_-16px_rgba(15,23,42,.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(15,23,42,.35)]"
       data-aos="fade-up"
       data-aos-delay={(idx % 3) * 100}
     >
-      <div className="relative h-48 overflow-hidden flex-none">
+      <div className="relative h-52 overflow-hidden flex-none">
         {e.event_image ? (
-          <img src={mediaUrl(e.event_image)} alt={e.event_title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+          <img src={mediaUrl(e.event_image)} alt={e.event_title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-700 flex items-center justify-center">
-            <span className="text-white text-4xl font-bold font-display">SJ</span>
+          <div className="w-full h-full bg-brand-hero flex items-center justify-center">
+            <span className="text-white/90 text-4xl font-bold font-display">SJ</span>
           </div>
         )}
-        <div className="absolute top-4 left-4 bg-white rounded-xl shadow-md px-3 py-1.5 text-center leading-tight">
+        <div className="absolute top-4 left-4 bg-white/95 backdrop-blur rounded-2xl shadow-md px-3.5 py-2 text-center leading-tight">
           <p className="text-orange-600 font-bold text-lg leading-none">{fmtDay(e.event_date)}</p>
           <p className="text-gray-500 text-[10px] uppercase font-semibold tracking-wide">{fmtMonYear(e.event_date)}</p>
         </div>
@@ -36,10 +36,10 @@ export default function EventCard({ e, idx }: { e: EventRow; idx: number }) {
       </div>
       <div className="flex flex-col flex-1 p-6">
         {e.event_audience && (
-          <span className="inline-flex items-center gap-1.5 mb-3 text-xs font-bold uppercase tracking-wide text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full w-fit">{e.event_audience}</span>
+          <span className="inline-flex items-center gap-1.5 mb-3 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full w-fit">{e.event_audience}</span>
         )}
-        <h2 className="font-display text-lg font-bold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors line-clamp-2">{e.event_title}</h2>
-        <p className="text-gray-500 text-sm mb-4 line-clamp-3 flex-1">{e.event_excerpt ?? ''}</p>
+        <h2 className="font-display text-xl font-bold text-slate-900 mb-2 group-hover:text-orange-600 transition-colors line-clamp-2">{e.event_title}</h2>
+        <p className="text-slate-600 text-sm mb-4 line-clamp-3 flex-1">{e.event_excerpt ?? ''}</p>
         <div className="text-xs text-gray-500 space-y-1 mb-4">
           {e.event_time && (
             <p className="flex items-center gap-1.5">
@@ -54,9 +54,9 @@ export default function EventCard({ e, idx }: { e: EventRow; idx: number }) {
             </p>
           )}
         </div>
-        <div className="flex items-center text-orange-600 font-medium text-sm mt-auto">
+        <div className="flex items-center text-orange-600 font-semibold text-sm mt-auto pt-4 border-t border-slate-100">
           View Details
-          <svg className="w-4 h-4 ml-1 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
+          <svg aria-hidden="true" className="w-4 h-4 ml-1 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
         </div>
       </div>
     </Link>

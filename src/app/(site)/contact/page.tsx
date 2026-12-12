@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageHero } from '@/components/ui/Premium';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import ContactTabs from '@/components/contact/ContactTabs';
 import CareerPanel from '@/components/contact/CareerPanel';
@@ -66,16 +67,16 @@ function Sidebar({ c, marketingEmail }: { c: Content<'contact'>; marketingEmail:
       </div>
 
       {/* Response Times */}
-      <div className="rounded-2xl bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400 p-5 shadow-sm">
+      <div className="rounded-2xl bg-brand-hero p-5 shadow-sm">
         <h2 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
-          <svg className="size-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <svg aria-hidden="true" className="size-4 text-amber-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           Response Times
         </h2>
         <div className="space-y-2 text-xs">
           {c.responseTimes.map(({ label, time }) => (
             <div key={label} className="flex justify-between items-center">
               <span className="text-white/90">{label}</span>
-              <span className="font-semibold text-white/90">{time}</span>
+              <span className="font-semibold text-white">{time}</span>
             </div>
           ))}
         </div>
@@ -92,26 +93,10 @@ export default async function ContactPage() {
       <div className="px-4"><Breadcrumbs items={[{ label: 'Contact', href: '/contact' }]} /></div>
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-orange-500 via-orange-400 to-amber-400 px-6 pt-20 pb-20 md:pt-28 md:pb-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_20%,rgba(255,255,255,.05)_0%,transparent_40%),radial-gradient(circle_at_90%_80%,rgba(255,255,255,.04)_0%,transparent_40%)]" />
-        <div className="relative z-10 max-w-3xl mx-auto text-center text-white">
-          <div data-aos="fade-up" data-aos-duration="700">
-            <span className="block mb-4 text-xs font-bold tracking-widest uppercase text-white">{c.heroEyebrow}</span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold mb-5">
-              <RichTitle text={c.heroTitle} hl="text-amber-100" />
-            </h1>
-            <p className="text-lg text-white/75 leading-relaxed max-w-xl mx-auto">
-              {c.heroText}
-            </p>
-          </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" className="block w-full"><path d="M0,20 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#f9fafb" /></svg>
-        </div>
-      </section>
+      <PageHero eyebrow={c.heroEyebrow} title={c.heroTitle} text={c.heroText} image="/assets/images/contents/home_4.jpg" />
 
       {/* MAIN CONTENT */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 md:py-20 bg-orange-50/50">
         <div className="max-w-7xl mx-auto px-6">
           <ContactTabs careerPanel={<CareerPanel c={c} hrEmail={site.hrEmail} />} sidebar={<Sidebar c={c} marketingEmail={site.marketingEmail} />} perks={c.perks} formTitle={c.formTitle} formText={c.formText} />
         </div>

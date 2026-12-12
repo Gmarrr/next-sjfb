@@ -12,7 +12,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: { absolute: 'About | St. Joseph Fish Brokerage Inc. — Leading Fish Broker in the Philippines' },
   description:
-    'Learn about St. Joseph Fish Brokerage Inc. — a trusted fish brokerage and seafood trading company in the Philippines with over 40 years of industry experience operating at Navotas Fish Port Complex.',
+    'Learn about St. Joseph Fish Brokerage Inc. — a trusted fish brokerage and seafood trading company in the Philippines with 40 years of industry experience (since 1986) across Navotas, Malabon, Lucena and Davao.',
   alternates: { canonical: '/about' },
   openGraph: { title: 'About St. Joseph Fish Brokerage Inc.', description: 'Over 40 years of trusted fish brokerage in the Philippines. Operating at Navotas, Malabon, and Davao Fish Port.', url: '/about' },
 };
@@ -23,8 +23,8 @@ const orgSchema = {
   name: 'St. Joseph Fish Brokerage Inc.',
   url: SITE_URL,
   logo: `${SITE_URL}/assets/icons/logo.svg`,
-  foundingDate: '1979',
-  description: 'Leading fish brokerage and seafood trading company in the Philippines with over 40 years of experience.',
+  foundingDate: '1986',
+  description: 'Leading fish brokerage and seafood trading company in the Philippines with 40 years of experience since 1986.',
   address: { '@type': 'PostalAddress', streetAddress: 'Bulungan Ave. corner HACCP St., NFPC NBBS', addressLocality: 'Navotas', addressCountry: 'PH' },
 };
 
