@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/ui/Premium';
 import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import ContactTabs from '@/components/contact/ContactTabs';
-import CareerPanel from '@/components/contact/CareerPanel';
 import RichTitle, { telHref } from '@/components/ui/RichTitle';
 import { getContent } from '@/lib/content/get';
 import type { Content } from '@/lib/content/schema';
@@ -67,9 +66,9 @@ function Sidebar({ c, marketingEmail }: { c: Content<'contact'>; marketingEmail:
       </div>
 
       {/* Response Times */}
-      <div className="rounded-2xl bg-brand-hero p-5 shadow-sm">
+      <div className="rounded-2xl bg-brand-hero p-5 shadow-sm [text-shadow:0_1px_2px_rgba(124,45,18,.45)]">
         <h2 className="flex items-center gap-2 text-sm font-bold text-white mb-4">
-          <svg aria-hidden="true" className="size-4 text-amber-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <svg aria-hidden="true" className="size-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
           Response Times
         </h2>
         <div className="space-y-2 text-xs">
@@ -98,7 +97,7 @@ export default async function ContactPage() {
       {/* MAIN CONTENT */}
       <section className="py-16 md:py-20 bg-orange-50/50">
         <div className="max-w-7xl mx-auto px-6">
-          <ContactTabs careerPanel={<CareerPanel c={c} hrEmail={site.hrEmail} />} sidebar={<Sidebar c={c} marketingEmail={site.marketingEmail} />} perks={c.perks} formTitle={c.formTitle} formText={c.formText} />
+          <ContactTabs sidebar={<Sidebar c={c} marketingEmail={site.marketingEmail} />} formTitle={c.formTitle} formText={c.formText} />
         </div>
       </section>
     </>

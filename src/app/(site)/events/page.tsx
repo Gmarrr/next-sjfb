@@ -81,14 +81,14 @@ export default async function EventsPage() {
       </section>
 
       {/* EXTERNAL PARTICIPATION */}
-      <section className="relative overflow-hidden py-20 md:py-24 bg-brand-hero text-white" id="external">
+      <section className="relative overflow-hidden py-20 md:py-24 bg-brand-hero text-white [text-shadow:0_1px_2px_rgba(124,45,18,.45)]" id="external">
         <div aria-hidden="true" className="absolute inset-0 bg-wave-lines" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Industry Presence" title={c.externalTitle} text={c.externalText} dark className="mb-12" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {c.externalItems.map((it, i) => (
-              <div key={it.title} className="rounded-2xl border border-white/40 bg-white/15 p-6 backdrop-blur-sm" data-aos="fade-up" data-aos-delay={i * 80}>
-                <span className="font-display text-3xl font-bold text-amber-100">{String(i + 1).padStart(2, '0')}</span>
+              <div key={it.title} className="rounded-2xl border border-white/50 bg-white/20 p-6 backdrop-blur-sm [text-shadow:0_1px_2px_rgba(124,45,18,.45)]" data-aos="fade-up" data-aos-delay={i * 80}>
+                <span className="font-display text-3xl font-bold text-white">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-3 font-bold text-white">{it.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/90">{it.desc}</p>
               </div>
@@ -97,10 +97,10 @@ export default async function EventsPage() {
 
           {extEvents.length > 0 && (
             <div className="mt-12" data-aos="fade-up">
-              <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white/85">Recent industry events</h3>
+              <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white">Recent industry events</h3>
               <div className="grid gap-4 md:grid-cols-3">
                 {extEvents.map((p) => (
-                  <Link key={p.event_id} href={`/events/${p.event_slug}`} className="group block rounded-2xl bg-white p-5 text-slate-900 transition hover:-translate-y-0.5 hover:shadow-xl">
+                  <Link key={p.event_id} href={`/events/${p.event_slug}`} className="group block rounded-2xl bg-white p-5 text-slate-900 [text-shadow:none] transition hover:-translate-y-0.5 hover:shadow-xl">
                     <div className="flex items-center justify-between gap-3 mb-2">
                       <span className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-orange-600">{p.event_category}</span>
                       <span className="text-xs text-slate-500">{fmtMonthYear(p.event_date)}</span>
@@ -149,7 +149,7 @@ export default async function EventsPage() {
         title={c.ctaTitle}
         text={c.ctaText}
         image="/assets/images/contents/about_6.jpg"
-        primary={{ label: c.ctaPrimary, href: '/contact?tab=career' }}
+        primary={{ label: c.ctaPrimary, href: '/careers' }}
         secondary={{ label: c.ctaSecondary, href: '/contact' }}
       />
     </>

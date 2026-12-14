@@ -8,7 +8,7 @@ const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_FILES = 5;
 const ALLOWED_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
 const SENDER_TYPES = ['buyer', 'fisherman', 'processor', 'partner', 'media', 'other'];
-const MARKETS = ['', 'navotas', 'malabon', 'davao'];
+const MARKETS = ['', 'navotas', 'malabon', 'lucena', 'davao'];
 
 const str = (fd: FormData, key: string, max: number) => String(fd.get(key) ?? '').trim().slice(0, max);
 const bad = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status });

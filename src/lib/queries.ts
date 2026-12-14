@@ -1,54 +1,22 @@
 import 'server-only';
 import { getSupabase } from './supabase';
-import type { BlogRow, EventRow, MarketRow } from './types';
+import type { EventRow, JobRow, MarketRow } from './types';
 
 // Every query fails soft (returns empty) so a missing table or env var never crashes a page.
 
-export async function getLatestBlogs(limit = 3): Promise<BlogRow[]> {
+/** Open job positions for the Careers page (closing date in the past = hidden). */
+export async function getOpenJobs(): Promise<JobRow[]> {
   const sb = getSupabase();
   if (!sb) return [];
   const { data, error } = await sb
-    .from('blogs')
+    .from('job_openings')
     .select('*')
-    .eq('blog_status', 'published')
-    .order('blog_published_date', { ascending: false })
-    .limit(limit);
-  if (error) console.error('[getLatestBlogs]', error.message);
-  return (data as BlogRow[]) ?? [];
-}
-
-export async function getBlogsPage(page: number, perPage = 6): Promise<{ blogs: BlogRow[]; total: number }> {
-  const sb = getSupabase();
-  if (!sb) return { blogs: [], total: 0 };
-  const from = (page - 1) * perPage;
-  const { data, count, error } = await sb
-    .from('blogs')
-    .select('*', { count: 'exact' })
-    .eq('blog_status', 'published')
-    .order('blog_published_date', { ascending: false })
-    .range(from, from + perPage - 1);
-  if (error) console.error('[getBlogsPage]', error.message);
-  return { blogs: (data as BlogRow[]) ?? [], total: count ?? 0 };
-}
-
-export async function getBlogBySlug(slug: string): Promise<BlogRow | null> {
-  const sb = getSupabase();
-  if (!sb) return null;
-  const { data } = await sb.from('blogs').select('*').eq('blog_slug', slug).eq('blog_status', 'published').maybeSingle();
-  return (data as BlogRow) ?? null;
-}
-
-export async function getRelatedBlogs(excludeId: number, limit = 3): Promise<BlogRow[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data } = await sb
-    .from('blogs')
-    .select('blog_id, blog_title, blog_slug, blog_published_date, blog_featured_image')
-    .eq('blog_status', 'published')
-    .neq('blog_id', excludeId)
-    .order('blog_published_date', { ascending: false })
-    .limit(limit);
-  return (data as BlogRow[]) ?? [];
+    .eq('job_status', 'open')
+    .order('display_order', { ascending: true })
+    .order('created_at', { ascending: false });
+  if (error) console.error('[getOpenJobs]', error.message);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+  return ((data as JobRow[]) ?? []).filter((j) => !j.closing_date || j.closing_date >= today);
 }
 
 export async function getPublishedEvents(limit = 6): Promise<EventRow[]> {
@@ -119,15 +87,9 @@ export async function getMarkets(): Promise<MarketRow[]> {
 }
 
 /** All published slugs (for the sitemap). */
-export async function getAllSlugs(): Promise<{ events: string[]; blogs: string[] }> {
+export async function getAllSlugs(): Promise<{ events: string[] }> {
   const sb = getSupabase();
-  if (!sb) return { events: [], blogs: [] };
-  const [e, b] = await Promise.all([
-    sb.from('events').select('event_slug').eq('event_status', 'published'),
-    sb.from('blogs').select('blog_slug').eq('blog_status', 'published'),
-  ]);
-  return {
-    events: (e.data ?? []).map((r: { event_slug: string }) => r.event_slug),
-    blogs: (b.data ?? []).map((r: { blog_slug: string }) => r.blog_slug),
-  };
+  if (!sb) return { events: [] };
+  const { data } = await sb.from('events').select('event_slug').eq('event_status', 'published');
+  return { events: (data ?? []).map((r: { event_slug: string }) => r.event_slug) };
 }

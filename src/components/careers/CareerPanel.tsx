@@ -1,7 +1,7 @@
 import RichTitle from '@/components/ui/RichTitle';
 import type { Content } from '@/lib/content/schema';
 
-// Icons stay fixed by position; text is editable in Admin → Page Content → Contact → Careers tab.
+// Icons stay fixed by position; text is editable in Admin → Page Content → Careers Page → HR branding.
 const WHO_ICONS = [
   'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
   'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-4.13a4 4 0 100-8 4 4 0 000 8zm7 4c1.66 0 3-1.34 3-3a3 3 0 00-3-3m-14 0a3 3 0 00-3 3c0 1.66 1.34 3 3 3',
@@ -15,8 +15,8 @@ const WANT_ICONS = [
   'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
 ];
 
-// Ported from the "Apply / Careers" panel in contact.php.
-export default function CareerPanel({ c, hrEmail }: { c: Content<'contact'>; hrEmail: string }) {
+// HR branding block (originally the "Apply / Careers" panel in contact.php).
+export default function CareerPanel({ c, hrEmail }: { c: Content<'careers'>; hrEmail: string }) {
   const tagline = c.careerTagline.split('|').map((s) => s.trim()).filter(Boolean);
   const mailto = `mailto:${hrEmail}?subject=${encodeURIComponent('Job Application - St. Joseph Fish Brokerage')}`;
 
@@ -114,11 +114,17 @@ export default function CareerPanel({ c, hrEmail }: { c: Content<'contact'>; hrE
         </div>
         <div className="border-t border-gray-100 pt-6">
           <p className="text-sm text-gray-700 leading-relaxed mb-4">{c.hiringCta}</p>
-          <a href={mailto} className="inline-flex items-center gap-2 py-3 px-6 rounded-xl bg-orange-600 text-white font-bold text-sm hover:bg-orange-700 hover:-translate-y-0.5 transition-all shadow-lg shadow-orange-600/25">
-            <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            Email {hrEmail}
-          </a>
-          <p className="text-xs text-gray-500 mt-3">We typically respond within 3–5 business days.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="#apply" className="inline-flex min-h-11 items-center gap-2 py-3 px-6 rounded-xl bg-orange-600 text-white font-bold text-sm hover:bg-orange-700 hover:-translate-y-0.5 transition-all shadow-lg shadow-orange-600/25">
+              Apply now
+              <svg aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+            </a>
+            <a href={mailto} className="inline-flex min-h-11 items-center gap-2 py-3 px-5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:border-orange-400 hover:text-orange-700 transition-colors">
+              <svg aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              or email {hrEmail}
+            </a>
+          </div>
+          <p className="text-xs text-gray-500 mt-3">We typically respond within 5–7 business days.</p>
         </div>
       </div>
     </>

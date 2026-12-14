@@ -19,24 +19,29 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     return c ?? 0;
   };
 
-  const [pubEvents, draftEvents, pubBlogs, draftBlogs, markets, newMsgs, subs, latest] = await Promise.all([
+  const countApps = async () => {
+    const { count: c } = await supabase.from('inquiries').select('*', { count: 'exact', head: true }).eq('form_type', 'application').eq('status', 'new');
+    return c ?? 0;
+  };
+
+  const [pubEvents, draftEvents, openJobs, newApps, markets, newMsgs, subs, latest] = await Promise.all([
     count('events', ['event_status', 'published']), count('events', ['event_status', 'draft']),
-    count('blogs', ['blog_status', 'published']), count('blogs', ['blog_status', 'draft']),
+    count('job_openings', ['job_status', 'open']), countApps(),
     count('markets'), count('inquiries', ['status', 'new']), count('subscribers'),
     supabase.from('inquiries').select('id, created_at, first_name, last_name, subject, status, sender_type').order('created_at', { ascending: false }).limit(6),
   ]);
 
   const stats = [
     { label: 'Published events', value: pubEvents, sub: `${draftEvents} draft`, href: '/admin/events', color: 'from-orange-500 to-amber-400', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
-    { label: 'Published blogs', value: pubBlogs, sub: `${draftBlogs} draft`, href: '/admin/blogs', color: 'from-sky-500 to-cyan-400', icon: 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15' },
+    { label: 'Open positions', value: openJobs, sub: `${newApps} new application${newApps === 1 ? '' : 's'}`, href: '/admin/careers', color: 'from-sky-500 to-cyan-400', icon: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
     { label: 'Ports', value: markets, sub: 'Services page', href: '/admin/markets', color: 'from-emerald-500 to-teal-400', icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z' },
-    { label: 'New messages', value: newMsgs, sub: 'from the contact form', href: '/admin/inquiries?status=new', hot: newMsgs > 0, color: 'from-rose-500 to-orange-400', icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
+    { label: 'New messages', value: newMsgs, sub: 'inquiries & applications', href: '/admin/inquiries?status=new', hot: newMsgs > 0, color: 'from-rose-500 to-orange-400', icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
     { label: 'Subscribers', value: subs, sub: 'event updates', href: '/admin/subscribers', color: 'from-violet-500 to-fuchsia-400', icon: 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9' },
   ];
 
   const quick = [
     { href: '/admin/events/new', label: 'New event', desc: 'Add photos, date and details' },
-    { href: '/admin/blogs/new', label: 'New blog post', desc: 'Write news or an update' },
+    { href: '/admin/careers/new', label: 'New job opening', desc: 'Post a position and open slots' },
     { href: '/admin/content/home', label: 'Edit home page', desc: 'Hero, stats, photos' },
     { href: '/admin/content/site', label: 'Contact info & footer', desc: 'Phone, email, socials' },
   ];

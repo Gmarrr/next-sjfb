@@ -13,7 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <h1 className="text-xl font-extrabold text-slate-900">Sign in</h1>
-      <p className="text-sm text-slate-500 mt-1 mb-6">Manage events, blogs, ports, messages and page content.</p>
+      <p className="text-sm text-slate-500 mt-1 mb-6">Manage events, careers, ports, messages and page content.</p>
       {!supabaseConfigured && (
         <div className="mb-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-sm p-3">
           Supabase isn&apos;t configured yet. Add the keys from <code>.env.example</code> to <code>.env.local</code> (or Vercel) first.

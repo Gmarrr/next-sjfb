@@ -8,7 +8,7 @@ import { deleteInquiry } from '@/lib/admin/actions';
 
 export const metadata: Metadata = { title: 'Message' };
 
-type Inquiry = { id: number; created_at: string; first_name: string; last_name: string; email: string; contact: string | null; sender_type: string | null; subject: string; message: string; market: string | null; status: string; attachments: { name: string; path: string }[] };
+type Inquiry = { id: number; created_at: string; first_name: string; last_name: string; email: string; contact: string | null; sender_type: string | null; subject: string; message: string; market: string | null; status: string; attachments: { name: string; path: string }[]; form_type: string | null; position: string | null };
 
 export default async function InquiryPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -31,9 +31,13 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
   const received = new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Manila' }).format(new Date(m.created_at));
   const reply = `mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}&body=${encodeURIComponent(`Hi ${m.first_name},\n\n\n\n—\nSt. Joseph Fish Brokerage Inc.\n\n> ${m.message.split('\n').join('\n> ')}`)}`;
 
+  const isApp = m.form_type === 'application';
   const rows: [string, string][] = [
     ['From', `${m.first_name} ${m.last_name}`], ['Email', m.email], ['Contact number', m.contact ?? '—'],
-    ['I am a', m.sender_type ?? '—'], ['Preferred market', m.market ?? 'Any / Not sure'], ['Received', received],
+    ...(isApp
+      ? [['Position applied for', m.position ?? 'General application'] as [string, string]]
+      : [['I am a', m.sender_type ?? '—'], ['Preferred market', m.market ?? 'Any / Not sure']] as [string, string][]),
+    ['Received', received],
   ];
 
   return (
@@ -41,11 +45,11 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
       <PageHeader title={m.subject} back={{ href: '/admin/inquiries', label: 'All messages' }}
         actions={<ConfirmButton action={deleteInquiry.bind(null, m.id)} confirm="Delete this message and its attachments?" label="Delete" redirectTo="/admin/inquiries" />} />
       <div className="grid lg:grid-cols-3 gap-5 items-start">
-        <Card title="Message" className="lg:col-span-2">
+        <Card title={isApp ? 'Job application' : 'Message'} className="lg:col-span-2">
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{m.message}</p>
           {files.length > 0 && (
             <div className="pt-3 border-t border-slate-100">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Attachments</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">{isApp ? 'Resume & documents' : 'Attachments'}</p>
               <ul className="space-y-1.5">
                 {files.map((f) => (
                   <li key={f.path}>{f.url ? <a href={f.url} target="_blank" rel="noopener" className="text-sm font-semibold text-orange-600 hover:underline"><svg aria-hidden="true" className="inline size-3.5 -mt-0.5 mr-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>{f.name}</a> : <span className="text-sm text-slate-500"><svg aria-hidden="true" className="inline size-3.5 -mt-0.5 mr-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>{f.name} (unavailable)</span>}</li>
@@ -57,7 +61,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
         </Card>
         <div className="space-y-5">
           <Card title="Status"><InquiryActions id={m.id} status={m.status} /></Card>
-          <Card title="Sender">
+          <Card title={isApp ? 'Applicant' : 'Sender'}>
             <dl className="space-y-2 text-sm">
               {rows.map(([k, v]) => (<div key={k}><dt className="text-xs text-slate-500">{k}</dt><dd className="text-slate-800 break-words capitalize-first">{v}</dd></div>))}
             </dl>

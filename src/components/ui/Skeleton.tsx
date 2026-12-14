@@ -27,7 +27,7 @@ export function SkPage({ children, label = 'Loading…' }: { children: React.Rea
   );
 }
 
-/** Card with image + text (events, blogs). */
+/** Card with image + text (events). */
 export function SkCard({ imageClass = 'h-48' }: { imageClass?: string }) {
   return (
     <div className="rounded-2xl border border-gray-100 bg-white overflow-hidden shadow-sm">
@@ -42,7 +42,7 @@ export function SkCard({ imageClass = 'h-48' }: { imageClass?: string }) {
   );
 }
 
-/** Navy page hero placeholder used on Services/Contact/Events/Blogs. */
+/** Orange page hero placeholder used on inner pages. */
 export function SkOrangeHero({ height = 'h-[360px] md:h-[420px]' }: { height?: string }) {
   return (
     <section className={`relative ${height} w-full bg-brand-hero flex items-center justify-center px-6`}>

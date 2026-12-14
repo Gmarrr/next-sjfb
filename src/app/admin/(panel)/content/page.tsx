@@ -13,7 +13,7 @@ export default async function ContentIndexPage() {
   const updated = Object.fromEntries((data ?? []).map((r: { key: string; updated_at: string }) => [r.key, r.updated_at]));
   return (
     <>
-      <PageHeader title="Page Content" description="Edit the text and photos on each page of the website. Events, blogs and ports have their own sections." />
+      <PageHeader title="Page Content" description="Edit the text and photos on each page of the website. Events, careers and ports have their own sections." />
       <div className="grid sm:grid-cols-2 gap-4">
         {SECTIONS.map((s) => (
           <Link key={s.key} href={`/admin/content/${s.key}`} className="group bg-white rounded-2xl border border-slate-200 p-5 hover:border-orange-300 hover:shadow-md transition">

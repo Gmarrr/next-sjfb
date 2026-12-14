@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useDebounced, useRealtime } from '@/lib/realtime';
 
-const PUBLIC_TABLES = ['events', 'blogs', 'markets', 'market_members', 'site_content'];
+const PUBLIC_TABLES = ['events', 'job_openings', 'markets', 'market_members', 'site_content'];
 
 /**
  * Keeps an open websocket to Supabase on every public page. When an admin publishes or edits

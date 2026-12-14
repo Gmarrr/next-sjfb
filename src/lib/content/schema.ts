@@ -73,8 +73,6 @@ export const DEFAULTS = {
     overviewText: '<p>With <strong>40 years</strong> of operations spanning <strong>Navotas</strong>, <strong>Malabon</strong>, <strong>Lucena</strong>, <strong>Davao</strong>, and growing, we serve as the critical link between hardworking Filipino fishermen and the buyers who depend on fresh, traceable seafood every day.</p>',
     portsBadge: 'Port Operations',
     portsTitle: 'Ports. [One National Network.]',
-    blogsBadge: 'Latest Insights',
-    blogsTitle: 'Blogs / News & Updates',
     ctaBadge: 'Partner With Us',
     ctaTitle: 'Ready to Work With the\n[Philippines’ Largest Fish Broker?]',
     ctaImage: '/assets/images/contents/hero_banner2.jpg',
@@ -169,7 +167,7 @@ export const DEFAULTS = {
     heroTitle: "Let's Talk Fish",
     heroText: "Whether you're a buyer looking for fresh supply, a fisherman wanting a trusted broker, or someone ready to build a career with us — we're here and ready.",
     formTitle: 'Send Us a Message',
-    formText: 'For orders, partnership inquiries, supplier registration, or general questions.',
+    formText: 'For supply and buying inquiries, partnerships, supplier registration, or general questions.',
     locations: [
       { name: 'Navotas Fish Port Complex', address: 'North Bay Blvd South, Navotas City', hours: 'Open Daily, Back Office (8:30 AM - 6:00 PM) till Friday | Markets (6:00 PM - 2:30 AM) till Sunday' },
       { name: 'Malabon Consignacion', address: 'Bayan 1, Bayan 2 & Bayan 4 · Malabon City, Metro Manila', hours: 'Open daily, 6:00 PM - 2:30 AM' },
@@ -183,6 +181,20 @@ export const DEFAULTS = {
       { label: 'Bulk/Partnership Orders', time: 'Same day' },
       { label: 'Career Applications', time: '5–7 days' },
     ],
+  },
+
+  careers: {
+    heroEyebrow: 'Careers at St. Joseph',
+    heroTitle: 'Build a Career\n[That Lasts]',
+    heroText: 'For 40 years, our people have been the reason Filipino seafood moves fairly and freshly. Join a stable, family-oriented team across Navotas, Malabon, Lucena and Davao.',
+    openingsEyebrow: 'Open Positions',
+    openingsTitle: 'Join the [St. Joseph Family]',
+    openingsText: 'Here are the roles we are hiring for right now, with the number of open slots for each. Choose a position to see the details and apply.',
+    noOpeningsTitle: 'No open positions right now',
+    noOpeningsText: "We're not hiring for a specific role at the moment, but we always welcome good people. Send a general application below and our HR team will keep it on file.",
+    applyEyebrow: 'Apply Now',
+    applyTitle: 'Send Your [Application]',
+    applyText: 'Fill in your details, pick the position you are applying for and attach your resume. We review every application and reply within 5–7 business days.',
     careerTagline: 'Built on Trust. | Strengthened by People. | Defined by Legacy.',
     whoWeAre: [
       'A [stable] and [resilient] organization',
@@ -199,18 +211,18 @@ export const DEFAULTS = {
     promiseTitle: 'Where [Careers] Last. Where [People Belong].',
     promiseText: 'Stability is not just our message — it is our track record.',
     hiringTitle: "We're always looking for people who stay.",
-    hiringText: "We don't have a long list of open roles posted here — that's on purpose. We hire in small numbers, when we know a role is a real, lasting fit, not just a seat to fill.",
+    hiringText: "We hire in small numbers, when we know a role is a real, lasting fit, not just a seat to fill. That's why so many of our people stay for decades.",
     hiringStats: [
       { value: '30+', label: 'years, our longest-tenured teammates' },
       { value: '0', label: 'layoffs, even through the pandemic' },
       { value: '60–65', label: 'the age many of our team retire at, with us' },
     ],
-    hiringCta: "If that sounds like the kind of place you want to build a career, not just take a job, send us your resume and a short note about what you're looking for. Our HR team reads every message personally.",
+    hiringCta: "If that sounds like the kind of place you want to build a career, not just take a job, apply for one of our open positions or send a general application with your resume. Our HR team reads every application personally.",
     perks: ['Good minimum compensation + benefits', 'SSS, PhilHealth, Pag-IBIG covered', '13th month pay + performance bonuses', 'Career growth within our growing network', 'Stable, family-oriented workplace culture', 'Meals / allowances for port-side roles'],
   },
 
   legal: {
-    effectiveDate: 'June 24, 2026',
+    effectiveDate: 'December 14, 2026',
     privacyHtml: DEFAULT_PRIVACY_HTML,
     termsHtml: DEFAULT_TERMS_HTML,
   },
@@ -245,7 +257,7 @@ export const SECTIONS: SectionDef[] = [
       { title: 'Stats strip', fields: [list('stats', 'Stats', [t('value', 'Number'), t('label', 'Label'), t('sub', 'Small text')])] },
       { title: 'Photo collage', fields: [t('exploreEyebrow', 'Eyebrow'), title('exploreTitle', 'Title'), ta('exploreText', 'Text (mobile view)'), list('explorePills', 'Pills', [t('value', 'Value'), t('label', 'Label')]), imgs('explorePhotos', 'Photos', 'Exactly 6 photos look best.')] },
       { title: 'Company overview', fields: [t('overviewBadge', 'Badge'), title('overviewTitle', 'Title'), rich('overviewText', 'Text')] },
-      { title: 'Ports & blogs', fields: [t('portsBadge', 'Ports badge'), title('portsTitle', 'Ports title', ), t('blogsBadge', 'Blogs badge'), t('blogsTitle', 'Blogs title')] },
+      { title: 'Ports', fields: [t('portsBadge', 'Ports badge'), title('portsTitle', 'Ports title')] },
       { title: 'Call to action', fields: [t('ctaBadge', 'Badge'), title('ctaTitle', 'Title'), img('ctaImage', 'Background image')] },
     ],
   },
@@ -278,11 +290,19 @@ export const SECTIONS: SectionDef[] = [
     ],
   },
   {
-    key: 'contact', title: 'Contact Page', path: '/contact', description: 'Hero, locations, contact details and the Careers tab.',
+    key: 'contact', title: 'Contact Page', path: '/contact', description: 'Hero, inquiry form text, locations and contact details.',
     groups: [
       { title: 'Hero & form', fields: [t('heroEyebrow', 'Eyebrow'), title('heroTitle', 'Title'), ta('heroText', 'Text'), t('formTitle', 'Form title'), ta('formText', 'Form text')] },
       { title: 'Sidebar', fields: [list('locations', 'Market locations', [t('name', 'Name'), t('address', 'Address'), ta('hours', 'Hours')]), t('phone', 'Landline'), { name: 'facebookUrl', label: 'Facebook page URL', type: 'url' }, list('responseTimes', 'Response times', [t('label', 'Type'), t('time', 'Time')])] },
-      { title: 'Careers tab', fields: [t('careerTagline', 'Tagline', 'Separate the three parts with |'), strs('whoWeAre', 'Who we are', 'Wrap words in [brackets] to make them bold.'), strs('wantToBe', 'What we want to be', 'Wrap words in [brackets] to make them bold.'), title('promiseTitle', 'Brand promise title'), t('promiseText', 'Brand promise text'), t('hiringTitle', 'Hiring title'), ta('hiringText', 'Hiring text'), list('hiringStats', 'Hiring stats', [t('value', 'Number'), t('label', 'Label')]), ta('hiringCta', 'Text above the email button'), strs('perks', 'Why work with us (sidebar)')] },
+    ],
+  },
+  {
+    key: 'careers', title: 'Careers Page', path: '/careers', description: 'Hero, open-positions text, application form text and HR branding. Job openings themselves are managed under Careers.',
+    groups: [
+      { title: 'Hero', fields: [t('heroEyebrow', 'Eyebrow'), title('heroTitle', 'Title'), ta('heroText', 'Text')] },
+      { title: 'Open positions', fields: [t('openingsEyebrow', 'Eyebrow'), title('openingsTitle', 'Title'), ta('openingsText', 'Text'), t('noOpeningsTitle', 'Title when there are no openings'), ta('noOpeningsText', 'Text when there are no openings')] },
+      { title: 'Application form', fields: [t('applyEyebrow', 'Eyebrow'), title('applyTitle', 'Title'), ta('applyText', 'Text')] },
+      { title: 'HR branding', fields: [t('careerTagline', 'Tagline', 'Separate the three parts with |'), strs('whoWeAre', 'Who we are', 'Wrap words in [brackets] to make them bold.'), strs('wantToBe', 'What we want to be', 'Wrap words in [brackets] to make them bold.'), title('promiseTitle', 'Brand promise title'), t('promiseText', 'Brand promise text'), t('hiringTitle', 'Hiring title'), ta('hiringText', 'Hiring text'), list('hiringStats', 'Hiring stats', [t('value', 'Number'), t('label', 'Label')]), ta('hiringCta', 'Closing text'), strs('perks', 'Why work with us (benefits)')] },
     ],
   },
   {

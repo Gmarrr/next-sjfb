@@ -25,19 +25,24 @@ export interface EventRow {
   event_created_at: string;
 }
 
-export interface BlogRow {
-  blog_id: number;
-  blog_title: string;
-  blog_slug: string;
-  blog_status: 'draft' | 'published';
-  blog_author: string | null;
-  blog_excerpt: string | null;
-  blog_content: string | null;
-  blog_featured_image: string | null;
-  blog_published_date: string;
-  blog_meta_title: string | null;
-  blog_meta_description: string | null;
-  blog_meta_keywords: string | null;
+export type JobStatus = 'draft' | 'open' | 'closed';
+
+export interface JobRow {
+  job_id: number;
+  job_title: string;
+  job_slug: string;
+  department: string | null;
+  location: string | null;
+  employment_type: string | null;
+  slots: number;
+  job_summary: string | null;
+  job_description: string | null;
+  qualifications: string[] | null;
+  job_status: JobStatus;
+  closing_date: string | null;
+  display_order: number;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface MarketMember {

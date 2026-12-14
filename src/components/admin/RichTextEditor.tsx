@@ -9,7 +9,7 @@ import { mediaUrl } from '@/lib/supabase';
 
 type Props = { value: string; onChange: (html: string) => void; folder?: string; minHeight?: number; label?: string };
 
-// WYSIWYG editor for blog posts, event descriptions, legal text and rich page sections.
+// WYSIWYG editor for job openings, event descriptions, legal text and rich page sections.
 export default function RichTextEditor({ value, onChange, folder = 'content', minHeight = 220, label = 'Content' }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const editor = useEditor({

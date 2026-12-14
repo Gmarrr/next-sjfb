@@ -90,39 +90,51 @@ export async function setEventStatus(id: number, status: 'draft' | 'published'):
   } catch (e) { return fail(e); }
 }
 
-// ── Blogs ────────────────────────────────────────────────────────────────────
-export type BlogInput = {
-  blog_id?: number; blog_title: string; blog_slug: string; blog_status: 'draft' | 'published';
-  blog_author?: string; blog_excerpt?: string; blog_content?: string; blog_featured_image?: string;
-  blog_published_date: string; blog_meta_title?: string; blog_meta_description?: string; blog_meta_keywords?: string;
+// ── Careers (job openings) ───────────────────────────────────────────────────
+export type JobInput = {
+  job_id?: number; job_title: string; job_slug: string; job_status: 'draft' | 'open' | 'closed';
+  department?: string; location?: string; employment_type?: string; slots: number;
+  job_summary?: string; job_description?: string; qualifications: string[]; closing_date?: string; display_order: number;
 };
 
-export async function saveBlog(input: BlogInput): Promise<ActionResult> {
+export async function saveJob(input: JobInput): Promise<ActionResult> {
   try {
     const { supabase } = await ctx();
-    if (!input.blog_title?.trim()) return { ok: false, error: 'Title is required.' };
-    if (!slugOk(input.blog_slug)) return { ok: false, error: 'URL slug can only contain lowercase letters, numbers and dashes.' };
+    if (!input.job_title?.trim()) return { ok: false, error: 'Position title is required.' };
+    if (!slugOk(input.job_slug)) return { ok: false, error: 'URL slug can only contain lowercase letters, numbers and dashes.' };
+    const slots = Math.max(0, Math.min(999, Math.round(Number(input.slots) || 0)));
     const row = {
-      blog_title: input.blog_title.trim(), blog_slug: input.blog_slug, blog_status: input.blog_status === 'published' ? 'published' : 'draft',
-      blog_author: clean(input.blog_author), blog_excerpt: clean(input.blog_excerpt), blog_content: clean(input.blog_content),
-      blog_featured_image: clean(input.blog_featured_image),
-      blog_published_date: input.blog_published_date ? `${input.blog_published_date}T09:00:00+08:00` : new Date().toISOString(),
-      blog_meta_title: clean(input.blog_meta_title), blog_meta_description: clean(input.blog_meta_description), blog_meta_keywords: clean(input.blog_meta_keywords),
+      job_title: input.job_title.trim(), job_slug: input.job_slug,
+      job_status: (['draft', 'open', 'closed'] as const).includes(input.job_status) ? input.job_status : 'draft',
+      department: clean(input.department), location: clean(input.location), employment_type: clean(input.employment_type),
+      slots, job_summary: clean(input.job_summary), job_description: clean(input.job_description),
+      qualifications: (input.qualifications ?? []).map((q) => q.trim()).filter(Boolean),
+      closing_date: clean(input.closing_date), display_order: Math.round(Number(input.display_order) || 0),
     };
-    const q = input.blog_id
-      ? supabase.from('blogs').update(row).eq('blog_id', input.blog_id).select('blog_id').single()
-      : supabase.from('blogs').insert(row).select('blog_id').single();
+    const q = input.job_id
+      ? supabase.from('job_openings').update(row).eq('job_id', input.job_id).select('job_id').single()
+      : supabase.from('job_openings').insert(row).select('job_id').single();
     const { data, error } = await q;
     if (error) return { ok: false, error: friendly(error.message) };
     refreshSite();
-    return { ok: true, id: data.blog_id };
+    return { ok: true, id: data.job_id };
   } catch (e) { return fail(e); }
 }
 
-export async function deleteBlog(id: number): Promise<ActionResult> {
+export async function deleteJob(id: number): Promise<ActionResult> {
   try {
     const { supabase } = await ctx();
-    const { error } = await supabase.from('blogs').delete().eq('blog_id', id);
+    const { error } = await supabase.from('job_openings').delete().eq('job_id', id);
+    if (error) return { ok: false, error: error.message };
+    refreshSite();
+    return { ok: true };
+  } catch (e) { return fail(e); }
+}
+
+export async function setJobStatus(id: number, status: 'draft' | 'open' | 'closed'): Promise<ActionResult> {
+  try {
+    const { supabase } = await ctx();
+    const { error } = await supabase.from('job_openings').update({ job_status: status }).eq('job_id', id);
     if (error) return { ok: false, error: error.message };
     refreshSite();
     return { ok: true };

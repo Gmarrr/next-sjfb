@@ -147,7 +147,7 @@ function MarketPanel({ m }: { m: MarketView }) {
         <h3 className="flex items-center gap-2.5 font-display font-bold text-slate-900 text-2xl mb-6"><svg aria-hidden="true" className="size-6 text-orange-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Our Team at {m.name}</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {m.team.map((member) => <MemberCard key={member.name + member.position} m={member} />)}
-          <Link href="/contact?tab=career" className="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-200 px-4 py-6 text-center transition-all hover:border-orange-400 hover:bg-orange-50">
+          <Link href="/careers" className="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-200 px-4 py-6 text-center transition-all hover:border-orange-400 hover:bg-orange-50">
             <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 transition-colors group-hover:bg-orange-100">
               <svg width="20" height="20" fill="none" stroke="#9ca3af" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true" className="transition-colors group-hover:stroke-orange-600"><path d="M12 4v16m8-8H4" /></svg>
             </div>

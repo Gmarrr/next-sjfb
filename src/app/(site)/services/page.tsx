@@ -51,7 +51,7 @@ export default async function ServicesPage() {
       <PageHero eyebrow={c.heroEyebrow} title={c.heroTitle} text={c.heroText} image="/assets/images/contents/hero_banner1.jpg">
         <div className="flex flex-wrap gap-3 justify-center">
           {c.heroPills.map(({ icon, label }) => (
-            <span key={label} className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-white/15 border border-white/30 text-white text-sm font-medium backdrop-blur"><EmojiIcon emoji={icon} className="size-4 text-amber-100" />{label}</span>
+            <span key={label} className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-white/25 border border-white/50 text-white text-sm font-medium backdrop-blur"><EmojiIcon emoji={icon} className="size-4 text-white" />{label}</span>
           ))}
         </div>
       </PageHero>

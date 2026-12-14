@@ -15,7 +15,7 @@ const NAV = [
   { href: '/admin', label: 'Dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
   { section: 'Content' },
   { href: '/admin/events', label: 'Events', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
-  { href: '/admin/blogs', label: 'Blogs', icon: 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15' },
+  { href: '/admin/careers', label: 'Careers', icon: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
   { href: '/admin/markets', label: 'Ports & Teams', icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z' },
   { href: '/admin/content', label: 'Page Content', icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z' },
   { section: 'People' },
@@ -24,10 +24,10 @@ const NAV = [
   { href: '/admin/users', label: 'Admin Users', icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z', owner: true },
 ] as const;
 
-const ALL_TABLES = ['inquiries', 'subscribers', 'events', 'blogs', 'markets', 'market_members', 'site_content'];
+const ALL_TABLES = ['inquiries', 'subscribers', 'events', 'job_openings', 'markets', 'market_members', 'site_content'];
 
 /** Pages with an open form: don't auto-refresh under the user's cursor. */
-const isEditingPage = (p: string) => /\/(new|account)$/.test(p) || /\/admin\/(events|blogs|markets)\/\d+/.test(p) || /\/admin\/content\/[^/]+$/.test(p);
+const isEditingPage = (p: string) => /\/(new|account)$/.test(p) || /\/admin\/(events|careers|markets)\/\d+/.test(p) || /\/admin\/content\/[^/]+$/.test(p);
 
 function LivePill({ status }: { status: LiveStatus }) {
   const map = {
@@ -73,9 +73,9 @@ export default function AdminShell({ children, admin, newMessages }: Props) {
   // ── Realtime: one websocket for the whole admin panel ──
   const status = useRealtime('admin', ALL_TABLES, (c: LiveChange) => {
     if (c.table === 'inquiries' && c.eventType === 'INSERT') {
-      const m = c.new as { id?: number; first_name?: string; last_name?: string; subject?: string };
+      const m = c.new as { id?: number; first_name?: string; last_name?: string; subject?: string; form_type?: string };
       setUnread((n) => n + 1);
-      pushToast({ title: 'New message', text: `${m.first_name ?? ''} ${m.last_name ?? ''} — ${m.subject ?? ''}`.trim(), href: m.id ? `/admin/inquiries/${m.id}` : '/admin/inquiries' });
+      pushToast({ title: m.form_type === 'application' ? 'New job application' : 'New message', text: `${m.first_name ?? ''} ${m.last_name ?? ''} — ${m.subject ?? ''}`.trim(), href: m.id ? `/admin/inquiries/${m.id}` : '/admin/inquiries' });
     }
     if (c.table === 'subscribers' && c.eventType === 'INSERT') {
       pushToast({ title: 'New subscriber', text: String((c.new as { email?: string }).email ?? ''), href: '/admin/subscribers' });

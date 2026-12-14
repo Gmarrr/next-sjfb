@@ -54,19 +54,24 @@ export async function sendEmail(opts: SendOpts): Promise<boolean> {
 /** @deprecated kept so older imports keep working — use sendEmail. */
 export const sendBrevoEmail = sendEmail;
 
-export function inquiryEmailHtml(fields: Record<string, string>, attachmentLinks: { name: string; url: string }[]): string {
+export function inquiryEmailHtml(
+  fields: Record<string, string>,
+  attachmentLinks: { name: string; url: string }[],
+  opts: { title?: string; button?: { label: string; path: string }; footerNote?: string } = {},
+): string {
   const files = attachmentLinks.length
     ? emailBox('Attachments (links valid for 7 days)', attachmentLinks.map((a) => `<p style="margin:4px 0;font-size:13px;"><a href="${escHtml(a.url)}" style="color:#ea580c;">${escHtml(a.name)}</a></p>`).join(''))
     : '';
+  const button = opts.button ?? { label: 'Open in admin', path: '/admin/inquiries' };
   return emailLayout({
-    title: 'New website inquiry',
+    title: opts.title ?? 'New website inquiry',
     sub: escHtml(fields.Subject ?? ''),
     preheader: `${fields.Name ?? ''}: ${fields.Subject ?? ''}`,
     body:
       emailFieldTable(fields) +
       files +
-      emailButton('Open in admin', `${emailBaseUrl()}/admin/inquiries`) +
+      emailButton(button.label, `${emailBaseUrl()}${button.path}`) +
       emailNote('Tip:', 'Reply to this email to answer the sender directly.'),
-    footerNote: 'Sent by the contact form on your website.',
+    footerNote: opts.footerNote ?? 'Sent by the contact form on your website.',
   });
 }

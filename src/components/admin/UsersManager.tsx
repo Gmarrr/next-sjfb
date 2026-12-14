@@ -55,7 +55,7 @@ export default function UsersManager({ admins, meId }: { admins: AdminRow[]; meI
           ))}
         </ul>
         <div className="text-xs text-slate-500 bg-slate-50 rounded-lg p-3">
-          <strong>Owner</strong> — everything, including adding/removing admins. <strong>Editor</strong> — events, blogs, ports, page content, messages and subscribers.
+          <strong>Owner</strong> — everything, including adding/removing admins. <strong>Editor</strong> — events, careers, ports, page content, messages and subscribers.
         </div>
       </Card>
 

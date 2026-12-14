@@ -3,9 +3,9 @@ import Link from 'next/link';
 import Hero from '@/components/home/Hero';
 import Explore from '@/components/home/Explore';
 import PortOperations, { type PortLocation } from '@/components/home/PortOperations';
-import { getLatestBlogs, getMarkets } from '@/lib/queries';
+import { getMarkets } from '@/lib/queries';
 import { mediaUrl } from '@/lib/supabase';
-import { fmtShort, truncate } from '@/lib/format';
+import { truncate } from '@/lib/format';
 import { getContent } from '@/lib/content/get';
 import RichTitle from '@/components/ui/RichTitle';
 import { Eyebrow } from '@/components/ui/Premium';
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [blogs, markets, c] = await Promise.all([getLatestBlogs(3), getMarkets(), getContent('home')]);
+  const [markets, c] = await Promise.all([getMarkets(), getContent('home')]);
 
   const locs: PortLocation[] = markets.map((m) => ({
     tag: m.tag ?? '',
@@ -69,60 +69,6 @@ export default async function HomePage() {
 
       {/* OPERATIONS / LOCATIONS */}
       <PortOperations locs={locs} badge={c.portsBadge} title={c.portsTitle} />
-
-      {/* BLOG / NEWS */}
-      {blogs.length > 0 && (
-        <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-10" data-aos="fade-up">
-              <div>
-                <Eyebrow>{c.blogsBadge}</Eyebrow>
-                <h2 className="font-display text-2xl lg:text-3xl font-bold text-slate-900">{c.blogsTitle}</h2>
-              </div>
-              <Link href="/blogs" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700 transition-colors">
-                All Blogs
-                <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m9 18 6-6-6-6" /></svg>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {blogs.map((blog, idx) => (
-                <Link
-                  key={blog.blog_id}
-                  href={`/blogs/${blog.blog_slug}`}
-                  className="group flex flex-col bg-white rounded-3xl shadow-sm shadow-orange-900/5 border border-slate-200/70 overflow-hidden hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-900/10 transition-all duration-300"
-                  data-aos="fade-up"
-                  data-aos-delay={idx * 80}
-                >
-                  <div className="relative h-48 overflow-hidden flex-none">
-                    {blog.blog_featured_image ? (
-                      <img src={mediaUrl(blog.blog_featured_image)} alt={blog.blog_title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                    ) : (
-                      <div className="w-full h-full bg-brand-hero flex items-center justify-center">
-                        <span className="text-white text-3xl font-bold font-display">SJ</span>
-                      </div>
-                    )}
-                    <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center py-1 px-3 rounded-full text-[.65rem] font-bold bg-white/90 text-orange-600">
-                        {fmtShort(blog.blog_published_date)}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex flex-col flex-1 p-5">
-                    <p className="text-xs font-semibold text-slate-400 mb-2">{blog.blog_author ?? 'SJFB Editorial'}</p>
-                    <h3 className="font-display text-lg font-bold text-slate-900 mb-2 group-hover:text-orange-600 transition-colors line-clamp-2">{blog.blog_title}</h3>
-                    <p className="text-slate-500 text-sm mb-4 line-clamp-2 flex-1">{blog.blog_excerpt ?? ''}</p>
-                    <div className="flex items-center gap-1 text-orange-600 font-semibold text-sm">
-                      Read More
-                      <svg className="size-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* CTA BANNER */}
       <div className="relative overflow-hidden shadow-lg" data-aos="fade-up">

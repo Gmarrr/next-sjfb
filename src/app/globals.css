@@ -45,11 +45,11 @@
 
 /* St. Joseph brand-orange backdrop for page heroes and feature bands */
 @utility bg-brand-hero {
-  background-color: #ea580c;
+  /* Light, lively St. Joseph orange: golden on the left, warm orange on the right */
+  background-color: #fb923c;
   background-image:
-    radial-gradient(ellipse 60% 75% at 92% 0%, rgba(253,186,116,.55), transparent 60%),
-    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(251,146,60,.45), transparent 60%),
-    linear-gradient(150deg, #f26a1b 0%, #ea580c 60%, #e2540a 100%);
+    radial-gradient(ellipse 55% 80% at 0% 0%, rgba(255,214,102,.55), transparent 65%),
+    linear-gradient(105deg, #ffb340 0%, #fda23a 28%, #fb8a2e 62%, #f6741c 100%);
 }
 
 /* Fine line texture used on orange hero sections */

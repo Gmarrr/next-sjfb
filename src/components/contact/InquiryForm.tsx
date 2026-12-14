@@ -117,7 +117,7 @@ export default function InquiryForm({ title, text }: { title: string; text: stri
         </div>
         <div className="mb-4">
           <label className="block text-xs font-semibold text-gray-700 mb-1.5" htmlFor="subject">Subject <span className="text-red-600" aria-hidden="true">*</span></label>
-          <input id="subject" type="text" name="subject" placeholder="e.g. Bulk bangus order inquiry" required maxLength={160} className={inputCls} />
+          <input id="subject" type="text" name="subject" placeholder="e.g. Bulk bangus supply inquiry" required maxLength={160} className={inputCls} />
         </div>
         <div className="mb-4">
           <label className="block text-xs font-semibold text-gray-700 mb-1.5" htmlFor="message">Message <span className="text-red-600" aria-hidden="true">*</span></label>
@@ -129,6 +129,7 @@ export default function InquiryForm({ title, text }: { title: string; text: stri
             <option value="">— Any / Not sure —</option>
             <option value="navotas">Navotas Fish Port Complex</option>
             <option value="malabon">Malabon Consignacion</option>
+            <option value="lucena">Lucena Fish Port Complex (Cameo Fishing Corp.)</option>
             <option value="davao">Davao Toril Fish Port</option>
           </select>
         </div>

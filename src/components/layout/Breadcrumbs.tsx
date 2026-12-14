@@ -11,7 +11,7 @@ const Chevron = () => (
 
 /**
  * Ported from components/nav_crumb.php. `alwaysShow` matches the PHP behaviour:
- * visible on blog/event pages at every size, otherwise only on small screens.
+ * visible on event pages at every size, otherwise only on small screens.
  */
 export default function Breadcrumbs({ items, alwaysShow = false, className = '' }: { items: Crumb[]; alwaysShow?: boolean; className?: string }) {
   const all: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
