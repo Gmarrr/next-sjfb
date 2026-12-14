@@ -2,10 +2,12 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { track } from '@/lib/track';
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_FILES = 3;
-const ALLOWED = ['image/jpeg', 'image/png', 'application/pdf'];
+const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
+const ALLOWED = ['application/pdf', 'image/jpeg', 'image/png', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
 const inputCls = 'py-3 px-4 block w-full border border-gray-300 rounded-lg text-base sm:text-sm focus:border-orange-500 focus:ring-orange-500 focus:outline-none focus:ring-1 bg-white';
 const labelCls = 'block text-xs font-semibold text-gray-700 mb-1.5';
 const Req = () => <span className="text-red-600" aria-hidden="true">*</span>;
@@ -35,10 +37,11 @@ export default function ApplyForm({ roles, title, text }: { roles: ApplyRole[]; 
     Array.from(list).forEach((f) => {
       if (!ALLOWED.includes(f.type) || f.size > MAX_FILE_BYTES) { rejected.push(f.name); return; }
       if (next.length >= MAX_FILES) { rejected.push(`${f.name} (max ${MAX_FILES} files)`); return; }
+      if (next.reduce((n, x) => n + x.size, 0) + f.size > MAX_TOTAL_BYTES) { rejected.push(`${f.name} (over 4MB in total)`); return; }
       if (!next.some((x) => x.name === f.name && x.size === f.size)) next.push(f);
     });
     setFiles(next);
-    if (rejected.length) setStatus({ kind: 'error', message: `Skipped: ${rejected.join(', ')} — PDF, JPG or PNG up to 2MB each.` });
+    if (rejected.length) setStatus({ kind: 'error', message: `Skipped: ${rejected.join(', ')} — PDF, Word, JPG or PNG up to 2MB each (4MB total).` });
     else if (status.kind === 'error') setStatus({ kind: 'idle' });
   };
 
@@ -46,7 +49,7 @@ export default function ApplyForm({ roles, title, text }: { roles: ApplyRole[]; 
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    if (files.length === 0) { setStatus({ kind: 'error', message: 'Please attach your resume (PDF, JPG or PNG).' }); return; }
+    if (files.length === 0) { setStatus({ kind: 'error', message: 'Please attach your resume (PDF, Word, JPG or PNG).' }); return; }
     setStatus({ kind: 'loading' });
     const data = new FormData(form);
     data.delete('attachments');
@@ -55,6 +58,7 @@ export default function ApplyForm({ roles, title, text }: { roles: ApplyRole[]; 
       const res = await fetch('/api/apply', { method: 'POST', body: data });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong. Please try again.');
+      track('job_application', { position: role });
       setStatus({ kind: 'success' });
       form.reset();
       setFiles([]);
@@ -146,9 +150,9 @@ export default function ApplyForm({ roles, title, text }: { roles: ApplyRole[]; 
               <svg aria-hidden="true" className="size-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
             </div>
             <p className="text-sm font-semibold text-gray-700">Click to upload or drag &amp; drop</p>
-            <p className="text-xs text-gray-500 mt-1">PDF, JPG or PNG — max 2MB each</p>
+            <p className="text-xs text-gray-500 mt-1">PDF, Word, JPG or PNG — max 2MB each, 4MB total</p>
           </div>
-          <input ref={fileInput} type="file" name="attachments" multiple accept=".pdf,.jpg,.jpeg,.png" className="hidden" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
+          <input ref={fileInput} type="file" name="attachments" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" className="hidden" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
           {files.length > 0 && (
             <ul className="mt-2 space-y-1">
               {files.map((f, i) => (

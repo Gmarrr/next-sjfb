@@ -2,7 +2,8 @@ import 'server-only';
 
 import { emailBaseUrl, emailBox, emailButton, emailFieldTable, emailLayout, emailNote, escHtml } from './email-layout';
 
-type SendOpts = { to: string; subject: string; html: string; replyTo?: { email: string; name?: string } };
+export type EmailAttachment = { filename: string; content: string /* base64 */ };
+type SendOpts = { to: string | string[]; subject: string; html: string; replyTo?: { email: string; name?: string }; attachments?: EmailAttachment[] };
 
 const fromName = () => process.env.MAIL_FROM_NAME || 'St. Joseph Fish Brokerage Inc.';
 
@@ -12,18 +13,20 @@ const fromName = () => process.env.MAIL_FROM_NAME || 'St. Joseph Fish Brokerage 
  */
 export async function sendEmail(opts: SendOpts): Promise<boolean> {
   const fromEmail = process.env.MAIL_FROM;
-  if (!fromEmail) return false;
+  const to = (Array.isArray(opts.to) ? opts.to : [opts.to]).filter(Boolean);
+  if (!fromEmail || to.length === 0) return false;
   try {
     if (process.env.RESEND_API_KEY) {
-      const res = await fetch('https://api.resend.com/emails', {
+      const res = await fetch(process.env.RESEND_API_URL || 'https://api.resend.com/emails', {
         method: 'POST',
         headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
         body: JSON.stringify({
           from: `${fromName()} <${fromEmail}>`,
-          to: [opts.to],
+          to,
           subject: opts.subject,
           html: opts.html,
           ...(opts.replyTo ? { reply_to: opts.replyTo.email } : {}),
+          ...(opts.attachments?.length ? { attachments: opts.attachments } : {}),
         }),
       });
       if (!res.ok) console.error('[resend]', res.status, await res.text());
@@ -35,10 +38,11 @@ export async function sendEmail(opts: SendOpts): Promise<boolean> {
         headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({
           sender: { email: fromEmail, name: fromName() },
-          to: [{ email: opts.to }],
+          to: to.map((email) => ({ email })),
           replyTo: opts.replyTo,
           subject: opts.subject,
           htmlContent: opts.html,
+          ...(opts.attachments?.length ? { attachment: opts.attachments.map((a) => ({ name: a.filename, content: a.content })) } : {}),
         }),
       });
       if (!res.ok) console.error('[brevo]', res.status, await res.text());

@@ -194,6 +194,7 @@ export const DEFAULTS = {
     noOpeningsText: "We're not hiring for a specific role at the moment, but we always welcome good people. Send a general application below and our HR team will keep it on file.",
     applyEyebrow: 'Apply Now',
     applyTitle: 'Send Your [Application]',
+    applicationRecipients: ['hrd@fishbrokers.net'],
     applyText: 'Fill in your details, pick the position you are applying for and attach your resume. We review every application and reply within 5–7 business days.',
     careerTagline: 'Built on Trust. | Strengthened by People. | Defined by Legacy.',
     whoWeAre: [
@@ -219,6 +220,14 @@ export const DEFAULTS = {
     ],
     hiringCta: "If that sounds like the kind of place you want to build a career, not just take a job, apply for one of our open positions or send a general application with your resume. Our HR team reads every application personally.",
     perks: ['Good minimum compensation + benefits', 'SSS, PhilHealth, Pag-IBIG covered', '13th month pay + performance bonuses', 'Career growth within our growing network', 'Stable, family-oriented workplace culture', 'Meals / allowances for port-side roles'],
+  },
+
+  seo: {
+    targetKeywords: [
+      'fish brokerage', 'fish broker philippines', 'st joseph fish brokerage', 'navotas fish port', 'malabon fish market',
+      'lucena fish port', 'davao fish port', 'bangus supplier', 'isdang bato', 'tilapia supplier',
+      'fresh fish supplier', 'seafood supplier philippines', 'wholesale fish', 'fish trading',
+    ],
   },
 
   legal: {
@@ -301,8 +310,14 @@ export const SECTIONS: SectionDef[] = [
     groups: [
       { title: 'Hero', fields: [t('heroEyebrow', 'Eyebrow'), title('heroTitle', 'Title'), ta('heroText', 'Text')] },
       { title: 'Open positions', fields: [t('openingsEyebrow', 'Eyebrow'), title('openingsTitle', 'Title'), ta('openingsText', 'Text'), t('noOpeningsTitle', 'Title when there are no openings'), ta('noOpeningsText', 'Text when there are no openings')] },
-      { title: 'Application form', fields: [t('applyEyebrow', 'Eyebrow'), title('applyTitle', 'Title'), ta('applyText', 'Text')] },
+      { title: 'Application form', fields: [t('applyEyebrow', 'Eyebrow'), title('applyTitle', 'Title'), ta('applyText', 'Text'), strs('applicationRecipients', 'Send applications to', 'One email per line, e.g. hrd@fishbrokers.net. Every application (with the resume attached) is emailed to all of these addresses. Resumes are not stored on the website.')] },
       { title: 'HR branding', fields: [t('careerTagline', 'Tagline', 'Separate the three parts with |'), strs('whoWeAre', 'Who we are', 'Wrap words in [brackets] to make them bold.'), strs('wantToBe', 'What we want to be', 'Wrap words in [brackets] to make them bold.'), title('promiseTitle', 'Brand promise title'), t('promiseText', 'Brand promise text'), t('hiringTitle', 'Hiring title'), ta('hiringText', 'Hiring text'), list('hiringStats', 'Hiring stats', [t('value', 'Number'), t('label', 'Label')]), ta('hiringCta', 'Closing text'), strs('perks', 'Why work with us (benefits)')] },
+    ],
+  },
+  {
+    key: 'seo', title: 'SEO Keywords', path: '/admin/analytics', description: 'The search words you want the website to rank for. Checked in Analytics & SEO.',
+    groups: [
+      { title: 'Target keywords', fields: [strs('targetKeywords', 'Keywords', 'One search phrase per line, e.g. “bangus supplier”. Analytics & SEO shows whether each one is on the website and how it performs on Google.')] },
     ],
   },
   {

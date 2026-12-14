@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     'Learn about St. Joseph Fish Brokerage Inc. — a trusted fish brokerage and seafood trading company in the Philippines with 40 years of industry experience (since 1986) across Navotas, Malabon, Lucena and Davao.',
   alternates: { canonical: '/about' },
-  openGraph: { title: 'About St. Joseph Fish Brokerage Inc.', description: 'Over 40 years of trusted fish brokerage in the Philippines. Operating at Navotas, Malabon, and Davao Fish Port.', url: '/about' },
+  openGraph: { title: 'About St. Joseph Fish Brokerage Inc.', description: '40 years of trusted fish brokerage in the Philippines, since 1986. Operating at Navotas, Malabon, Lucena and Davao.', url: '/about' },
 };
 
 const orgSchema = {

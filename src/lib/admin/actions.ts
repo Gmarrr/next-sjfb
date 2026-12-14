@@ -1,6 +1,7 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
+import { INSIGHTS_TAG } from '@/lib/seo-insights';
 import { redirect } from 'next/navigation';
 import { createSessionClient, getAdmin } from '@/lib/supabase/server';
 import { getSupabaseAdmin } from '@/lib/supabase';
@@ -86,6 +87,15 @@ export async function setEventStatus(id: number, status: 'draft' | 'published'):
     const { error } = await supabase.from('events').update({ event_status: status }).eq('event_id', id);
     if (error) return { ok: false, error: error.message };
     refreshSite();
+    return { ok: true };
+  } catch (e) { return fail(e); }
+}
+
+// ── Analytics & SEO ──────────────────────────────────────────────────────────
+export async function refreshInsights(): Promise<ActionResult> {
+  try {
+    await ctx();
+    updateTag(INSIGHTS_TAG);
     return { ok: true };
   } catch (e) { return fail(e); }
 }

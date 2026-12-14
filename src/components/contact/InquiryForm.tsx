@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { track } from '@/lib/track';
 
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_FILES = 5;
@@ -46,6 +47,7 @@ export default function InquiryForm({ title, text }: { title: string; text: stri
       const res = await fetch('/api/contact', { method: 'POST', body: data });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong. Please try again.');
+      track('generate_lead', { form: 'contact', sender_type: String(data.get('sender_type') ?? ''), market: String(data.get('market') ?? '') });
       setStatus({ kind: 'success' });
       form.reset();
       setFiles([]);
