@@ -27,7 +27,7 @@ export default function History({ c }: { c: Content<'about'> }) {
                   {c.heroBadge}
                 </div>
 
-                <h1 className="ff-display text-4xl lg:text-5xl font-bold text-slate-900 leading-tight tracking-tight mb-5">
+                <h1 className="ff-display text-4xl lg:text-5xl font-bold text-navy-900 leading-tight tracking-tight mb-5">
                   <RichTitle text={c.heroTitle} />
                 </h1>
 
@@ -108,7 +108,7 @@ export default function History({ c }: { c: Content<'about'> }) {
         {/* ═══════════════════════════════════════
              OUR STORY — HISTORY SECTION
         ═══════════════════════════════════════ */}
-        <section className="relative overflow-hidden bg-white dot-grid" id="ourstory-section">
+        <section className="relative overflow-hidden bg-ivory dot-grid" id="ourstory-section">
 
           {/* Ghost year, sitting behind everything */}
           <div className="pointer-events-none absolute top-8 left-1/2 -translate-x-1/2 select-none z-0" aria-hidden="true">
@@ -131,7 +131,7 @@ export default function History({ c }: { c: Content<'about'> }) {
                 <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-grad ring-4 ring-white shadow-[0_2px_8px_rgba(249,115,22,.4)]" aria-hidden="true"></div>
                 <span className="ff-display italic text-orange-500 text-sm tracking-wide">{c.storyYear}</span>
 
-                <h2 className="ff-display text-3xl lg:text-4xl font-bold text-slate-900 leading-tight mt-2 mb-6">
+                <h2 className="ff-display text-3xl lg:text-4xl font-bold text-navy-900 leading-tight mt-2 mb-6">
                   <RichTitle text={c.storyTitle} />
                 </h2>
 
@@ -141,7 +141,7 @@ export default function History({ c }: { c: Content<'about'> }) {
                 <div className="relative mt-12 pt-1">
                   <div className="absolute -left-[41px] top-2 w-4 h-4 rounded-full bg-white border-2 border-orange-400" aria-hidden="true"></div>
                   <span className="ff-display italic text-slate-400 text-sm tracking-wide">Today</span>
-                  <p className="ff-display text-lg text-slate-900 font-semibold mt-1">
+                  <p className="ff-display text-lg text-navy-900 font-semibold mt-1">
                     {c.todayText}
                   </p>
                 </div>

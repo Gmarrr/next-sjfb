@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 export type MarketView = {
   key: string;
@@ -37,7 +38,7 @@ function MemberCard({ m }: { m: MarketView['team'][number] }) {
           {m.name.charAt(0).toUpperCase()}
         </div>
       )}
-      <p className="font-semibold text-slate-900 text-sm">{m.name}</p>
+      <p className="font-semibold text-navy-900 text-sm">{m.name}</p>
       <p className="text-xs text-slate-500 mt-0.5">{m.position}</p>
     </div>
   );
@@ -60,7 +61,7 @@ function MarketPanel({ m }: { m: MarketView }) {
               <ImagePlaceholder />
             )}
             {m.locationShort && (
-              <div className="absolute top-4 left-4 flex items-center gap-2 bg-white/95 backdrop-blur rounded-full px-3.5 py-2 text-xs font-bold text-slate-900 shadow-lg">
+              <div className="absolute top-4 left-4 flex items-center gap-2 bg-white/95 backdrop-blur rounded-full px-3.5 py-2 text-xs font-bold text-navy-900 shadow-lg">
                 <svg aria-hidden="true" className="size-4 text-orange-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" /></svg>
                 {m.locationShort}
               </div>
@@ -110,7 +111,7 @@ function MarketPanel({ m }: { m: MarketView }) {
 
         <div data-aos="fade-left">
           <span className="inline-flex items-center gap-3 mb-4 text-xs font-bold uppercase tracking-[0.18em] text-orange-600"><span aria-hidden="true" className="h-px w-8 bg-orange-500" />{m.tag || m.locationShort || 'St. Joseph Port'}</span>
-          <h2 className="font-display text-3xl md:text-[2.4rem] leading-tight font-bold text-slate-900 mb-4">{m.name}</h2>
+          <h2 className="font-display text-3xl md:text-[2.4rem] leading-tight font-bold text-navy-900 mb-4">{m.name}</h2>
           <p className="text-slate-600 text-base md:text-[1.05rem] leading-relaxed mb-7">{m.description}</p>
           {m.highlights.length > 0 && (
             <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_32px_-24px_rgba(15,23,42,.4)]">
@@ -130,12 +131,12 @@ function MarketPanel({ m }: { m: MarketView }) {
       {/* Products available (names only — the online shop was removed) */}
       {m.products.length > 0 && (
         <div className="mb-12">
-          <h3 className="flex items-center gap-2.5 font-display font-bold text-slate-900 text-2xl mb-5"><svg aria-hidden="true" className="size-6 text-orange-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg>Products Always Available</h3>
+          <h3 className="flex items-center gap-2.5 font-display font-bold text-navy-900 text-2xl mb-5"><svg aria-hidden="true" className="size-6 text-orange-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg>Products Always Available</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {m.products.map((p) => (
               <div key={p} className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-orange-50/50 px-4 py-3.5 transition-all duration-200 hover:border-orange-300 hover:bg-white">
                 <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-orange-500" />
-                <div className="font-semibold text-slate-900 text-sm">{p}</div>
+                <div className="font-semibold text-navy-900 text-sm">{p}</div>
               </div>
             ))}
           </div>
@@ -144,7 +145,7 @@ function MarketPanel({ m }: { m: MarketView }) {
 
       {/* Team */}
       <div>
-        <h3 className="flex items-center gap-2.5 font-display font-bold text-slate-900 text-2xl mb-6"><svg aria-hidden="true" className="size-6 text-orange-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Our Team at {m.name}</h3>
+        <h3 className="flex items-center gap-2.5 font-display font-bold text-navy-900 text-2xl mb-6"><svg aria-hidden="true" className="size-6 text-orange-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Our Team at {m.name}</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {m.team.map((member) => <MemberCard key={member.name + member.position} m={member} />)}
           <Link href="/careers" className="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-200 px-4 py-6 text-center transition-all hover:border-orange-400 hover:bg-orange-50">
@@ -160,16 +161,26 @@ function MarketPanel({ m }: { m: MarketView }) {
   );
 }
 
+/** Reads ?market= from the URL (works for client-side navigation too) and tells MarketTabs. */
+function MarketParamSync({ onKey }: { onKey: (key: string | null) => void }) {
+  const params = useSearchParams();
+  const key = params.get('market');
+  useEffect(() => { onKey(key); }, [key, onKey]);
+  return null;
+}
+
 // Ported from the services.php market tabs (deep link: /services?market=navotas).
 export default function MarketTabs({ markets }: { markets: MarketView[] }) {
   const [activeKey, setActiveKey] = useState(markets[0]?.key ?? '');
 
-  useEffect(() => {
-    const key = new URLSearchParams(window.location.search).get('market');
-    if (key && markets.some((m) => m.key === key)) {
-      setActiveKey(key);
-      document.getElementById('market-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState({}, document.title, window.location.pathname);
+  // Deep links like /services?market=malabon (also from the header menu while already on /services)
+  const selectFromUrl = useCallback((key: string | null) => {
+    if (!key) return;
+    const k = key.toLowerCase();
+    const match = markets.find((m) => m.key === k) ?? markets.find((m) => m.key.includes(k) || m.name.toLowerCase().includes(k));
+    if (match) {
+      setActiveKey(match.key);
+      requestAnimationFrame(() => document.getElementById('market-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
   }, [markets]);
 
@@ -186,6 +197,7 @@ export default function MarketTabs({ markets }: { markets: MarketView[] }) {
 
   return (
     <>
+      <Suspense fallback={null}><MarketParamSync onKey={selectFromUrl} /></Suspense>
       <div className="mb-12 -mx-4 px-4 overflow-x-auto" data-aos="fade-up">
         <div className="grid min-w-max grid-flow-col auto-cols-[minmax(210px,1fr)] gap-3 md:min-w-0 md:grid-flow-row md:grid-cols-4" role="tablist" aria-label="Ports" aria-orientation="horizontal">
           {markets.map((m) => {
@@ -199,7 +211,7 @@ export default function MarketTabs({ markets }: { markets: MarketView[] }) {
                 aria-controls={`panel-${m.key}`}
                 aria-selected={isActive}
                 onClick={() => setActiveKey(m.key)}
-                className={`relative overflow-hidden rounded-2xl border px-5 py-4 text-left transition-all duration-200 ${isActive ? 'border-orange-700 bg-orange-600 text-white shadow-[0_16px_32px_-16px_rgba(201,60,0,.7)]' : 'border-slate-200 bg-white text-slate-900 hover:border-orange-300 hover:bg-orange-50/60'}`}
+                className={`relative overflow-hidden rounded-2xl border px-5 py-4 text-left transition-all duration-200 ${isActive ? 'border-orange-700 bg-orange-600 text-white shadow-[0_16px_32px_-16px_rgba(251,146,60,.6)]' : 'border-slate-200 bg-white text-navy-900 hover:border-orange-300 hover:bg-orange-50/60'}`}
               >
                 <span className={`block text-[0.7rem] font-bold uppercase tracking-[0.16em] ${isActive ? 'text-orange-100' : 'text-slate-500'}`}>{m.locationShort || 'Port'}</span>
                 <span className="mt-1 block font-display text-lg font-bold leading-snug">{m.name}</span>

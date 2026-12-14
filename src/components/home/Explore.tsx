@@ -16,7 +16,7 @@ export default function Explore({ c }: { c: Content<'home'> }) {
     ));
   return (
     <>
-      <section className="relative overflow-hidden bg-white dot-grid" aria-labelledby="network-heading" itemScope itemType="https://schema.org/Organization">
+      <section className="relative overflow-hidden bg-ivory dot-grid" aria-labelledby="network-heading" itemScope itemType="https://schema.org/Organization">
 
         {/* Glow blobs */}
         <div className="pointer-events-none absolute -top-32 -right-40 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(251,146,60,.14)_0%,transparent_70%)]" aria-hidden="true"></div>
@@ -101,7 +101,7 @@ export default function Explore({ c }: { c: Content<'home'> }) {
                   <path d="M22 7s-5.646 10 -12.308 10c-3.226 .025 -6.194 -1.905 -7.692 -5c1.498 -3.095 4.466 -5.025 7.692 -5c6.662 0 12.308 10 12.308 10" />
                 </svg>
               </div>
-              <h2 id="network-heading" className="ff-display text-4xl xl:text-5xl font-bold text-slate-900 leading-[1.15] tracking-tight">
+              <h2 id="network-heading" className="ff-display text-4xl xl:text-5xl font-bold text-navy-900 leading-[1.15] tracking-tight">
                 <RichTitle text={c.exploreTitle} />
               </h2>
 
@@ -121,7 +121,7 @@ export default function Explore({ c }: { c: Content<'home'> }) {
                   <path d="M22 7s-5.646 10 -12.308 10c-3.226 .025 -6.194 -1.905 -7.692 -5c1.498 -3.095 4.466 -5.025 7.692 -5c6.662 0 12.308 10 12.308 10" />
                 </svg>
               </div>
-              <h2 className="ff-display text-3xl sm:text-4xl font-bold text-slate-900 leading-[1.15] tracking-tight">
+              <h2 className="ff-display text-3xl sm:text-4xl font-bold text-navy-900 leading-[1.15] tracking-tight">
                 <RichTitle text={c.exploreTitle.replace(/\n/g, ' ')} />
               </h2>
               <p className="mt-5 text-slate-500 leading-relaxed">

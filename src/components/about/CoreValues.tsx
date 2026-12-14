@@ -24,14 +24,14 @@ export default function CoreValues({ values, badge, title, subtitle }: { values:
   const cv = CORE_VALUES[Math.min(active, CORE_VALUES.length - 1)];
 
   return (
-    <section className="relative overflow-hidden bg-orange-50 border-y border-orange-200" id="corevalues-section">
+    <section className="relative overflow-hidden bg-sand border-y border-sand-200" id="corevalues-section">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-14" data-aos="fade-up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-600 text-[.7rem] font-bold uppercase tracking-widest mb-4">
             <span className="pulse-dot w-2 h-2 rounded-full bg-orange-500 shrink-0" />
             {badge}
           </div>
-          <h2 className="ff-display text-3xl lg:text-4xl font-bold text-slate-900 leading-tight">
+          <h2 className="ff-display text-3xl lg:text-4xl font-bold text-navy-900 leading-tight">
             <RichTitle text={title} />
           </h2>
           <p className="text-slate-400 text-sm mt-3">{subtitle}</p>
@@ -44,7 +44,7 @@ export default function CoreValues({ values, badge, title, subtitle }: { values:
               <div key={active}>
                 <div className="mb-6">
                   <span className="inline-block bg-grad text-white text-[.68rem] font-bold px-3 py-1 rounded-full mb-3">{cv.value}</span>
-                  <h3 className="ff-display text-4xl font-bold text-slate-900 leading-tight">{cv.key}</h3>
+                  <h3 className="ff-display text-4xl font-bold text-navy-900 leading-tight">{cv.key}</h3>
                 </div>
                 <p className="text-slate-500 leading-relaxed text-[.95rem] max-w-md">{cv.desc}</p>
               </div>
@@ -62,7 +62,7 @@ export default function CoreValues({ values, badge, title, subtitle }: { values:
                       <svg xmlns="http://www.w3.org/2000/svg" className="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={iconFor(idx)} /></svg>
                     </span>
                     <div className="ms-2.5">
-                      <h4 className="font-bold text-base leading-tight uppercase text-slate-900 whitespace-nowrap">{v.key}</h4>
+                      <h4 className="font-bold text-base leading-tight uppercase text-navy-900 whitespace-nowrap">{v.key}</h4>
                       <p className="text-sm font-semibold text-orange-600 whitespace-nowrap">{v.value}</p>
                     </div>
                   </div>
@@ -85,7 +85,7 @@ export default function CoreValues({ values, badge, title, subtitle }: { values:
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={iconFor(idx)} /></svg>
                       </div>
                       <div>
-                        <span className="block font-bold text-slate-900 uppercase leading-none tracking-tight text-[.88rem]">{v.key}</span>
+                        <span className="block font-bold text-navy-900 uppercase leading-none tracking-tight text-[.88rem]">{v.key}</span>
                         <p className="text-xs font-bold text-orange-600 italic mt-0.5">{v.value}</p>
                       </div>
                     </div>

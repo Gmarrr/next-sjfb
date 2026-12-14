@@ -20,8 +20,8 @@ export function SectionHeading({ eyebrow, title, text, center = false, dark = fa
   return (
     <div className={`${center ? 'text-center mx-auto' : ''} max-w-2xl ${className}`} data-aos="fade-up">
       {eyebrow && <Eyebrow center={center} dark={dark}>{eyebrow}</Eyebrow>}
-      <h2 className={`font-display text-3xl md:text-[2.6rem] leading-[1.15] font-bold ${dark ? 'text-white' : 'text-slate-900'}`}>
-        <RichTitle text={title} hl={dark ? 'text-orange-950 [text-shadow:none]' : 'text-orange-600'} />
+      <h2 className={`font-display text-3xl md:text-[2.6rem] leading-[1.15] font-bold ${dark ? 'text-white' : 'text-navy-900'}`}>
+        <RichTitle text={title} hl={dark ? 'text-navy-900 [text-shadow:none]' : 'text-orange-600'} />
       </h2>
       {text && <p className={`mt-4 text-base md:text-lg leading-relaxed ${dark ? 'text-white' : 'text-slate-600'}`}>{text}</p>}
     </div>
@@ -44,7 +44,7 @@ export function PageHero({ eyebrow, title, text, image, children }: {
       <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 md:py-28 text-center [text-shadow:0_1px_2px_rgba(124,45,18,.55)]" data-aos="fade-up">
         {eyebrow && <Eyebrow center dark>{eyebrow}</Eyebrow>}
         <h1 className="font-display text-[clamp(2.1rem,5.5vw,3.9rem)] leading-[1.08] font-bold tracking-tight">
-          <RichTitle text={title} hl="text-orange-950 [text-shadow:none]" />
+          <RichTitle text={title} hl="text-navy-900 [text-shadow:none]" />
         </h1>
         {text && <p className="mt-5 text-base md:text-lg text-white leading-relaxed max-w-2xl mx-auto">{text}</p>}
         {children && <div className="mt-8">{children}</div>}
@@ -71,7 +71,7 @@ export function CtaBand({ eyebrow, title, text, image, primary, secondary }: {
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-24 [text-shadow:0_1px_2px_rgba(124,45,18,.5)] grid gap-10 lg:grid-cols-[1.4fr_1fr] items-center">
         <div data-aos="fade-up">
           {eyebrow && <Eyebrow dark>{eyebrow}</Eyebrow>}
-          <h2 className="font-display text-3xl md:text-[2.75rem] leading-[1.12] font-bold"><RichTitle text={title} hl="text-orange-950 [text-shadow:none]" /></h2>
+          <h2 className="font-display text-3xl md:text-[2.75rem] leading-[1.12] font-bold"><RichTitle text={title} hl="text-navy-900 [text-shadow:none]" /></h2>
           {text && <p className="mt-5 text-white text-base md:text-lg leading-relaxed max-w-xl">{text}</p>}
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end" data-aos="fade-up" data-aos-delay="100">

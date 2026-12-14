@@ -38,7 +38,7 @@ export default function EventCard({ e, idx }: { e: EventRow; idx: number }) {
         {e.event_audience && (
           <span className="inline-flex items-center gap-1.5 mb-3 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full w-fit">{e.event_audience}</span>
         )}
-        <h2 className="font-display text-xl font-bold text-slate-900 mb-2 group-hover:text-orange-600 transition-colors line-clamp-2">{e.event_title}</h2>
+        <h2 className="font-display text-xl font-bold text-navy-900 mb-2 group-hover:text-orange-600 transition-colors line-clamp-2">{e.event_title}</h2>
         <p className="text-slate-600 text-sm mb-4 line-clamp-3 flex-1">{e.event_excerpt ?? ''}</p>
         <div className="text-xs text-gray-500 space-y-1 mb-4">
           {e.event_time && (

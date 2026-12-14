@@ -57,7 +57,7 @@ export default async function ServicesPage() {
       </PageHero>
 
       {/* MARKET TABS + PANELS */}
-      <section id="market-tabs" className="py-20 md:py-24 bg-white scroll-mt-24">
+      <section id="market-tabs" className="py-20 md:py-24 bg-ivory scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Our Ports" title={'Four Ports, [One Standard of Freshness]'} text="Choose a port to see what we trade there, its markets and the team on the ground." center className="mb-12" />
           <MarketTabs markets={markets} />
@@ -65,14 +65,14 @@ export default async function ServicesPage() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="py-20 md:py-24 bg-orange-50/60 border-y border-orange-100">
+      <section id="why" className="py-20 md:py-24 bg-sand border-y border-sand-200 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={c.whyEyebrow} title={c.whyTitle} center className="mb-12" />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {c.why.map(({ icon, title, desc }, i) => (
               <div key={title} className="group rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_12px_32px_-22px_rgba(15,23,42,.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(15,23,42,.45)]" data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
                 <div className="mb-5 inline-flex size-12 items-center justify-center rounded-2xl bg-grad-orange text-white shadow-md shadow-orange-500/25 transition-colors "><EmojiIcon emoji={icon} className="size-6" /></div>
-                <h3 className="font-display text-xl font-bold text-slate-900 mb-2">{title}</h3>
+                <h3 className="font-display text-xl font-bold text-navy-900 mb-2">{title}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
             ))}

@@ -52,15 +52,15 @@ export default async function HomePage() {
       </div>
 
       {/* EXPLORE / ABOUT */}
-      <section className="relative overflow-hidden bg-orange-50" id="explore-more">
+      <section className="relative overflow-hidden bg-sand" id="explore-more">
         <Explore c={c} />
       </section>
 
       {/* COMPANY OVERVIEW */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-ivory">
         <div className="max-w-4xl mx-auto px-6 text-center" data-aos="fade-up">
           <Eyebrow center>{c.overviewBadge}</Eyebrow>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-slate-900 mb-6 leading-tight">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-navy-900 mb-6 leading-tight">
             <RichTitle text={c.overviewTitle} hl="bg-grad-orange bg-clip-text text-transparent" />
           </h2>
           <div className="rich-text strong-orange text-lg text-slate-500 leading-relaxed" dangerouslySetInnerHTML={{ __html: c.overviewText }} />

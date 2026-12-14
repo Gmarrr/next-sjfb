@@ -8,10 +8,25 @@
   --font-sans: 'Lexend Variable', 'Lexend', sans-serif;
   --font-display: 'Playfair Display', Georgia, serif;
 
-  /* Brand orange tuned for accessibility: white text on orange-600 and orange-600 text on white/light
-     grey both pass WCAG AA (4.5:1). Tailwind v4's default orange-600 (#f54900) only reaches 3.6:1. */
-  --color-orange-600: #c93c00;
-  --color-orange-700: #a83300;
+  /* Brand orange: the site's "orange-600" (buttons, links, accent text) is the light, lively
+     St. Joseph orange (Tailwind orange-400 #fb923c). orange-700 / 800 are its hover / pressed tones. */
+  --color-orange-600: #fb923c;
+  --color-orange-700: #f97316;
+  --color-orange-800: #ea6a12;
+
+  /* Premium base: deep navy for text/footer accents, warm ivory + sand for page backgrounds */
+  --color-navy-50: #f2f5fa;
+  --color-navy-100: #e1e8f3;
+  --color-navy-200: #c3d0e4;
+  --color-navy-300: #94a9c9;
+  --color-navy-500: #3f5e8c;
+  --color-navy-600: #2c4772;
+  --color-navy-700: #1f365c;
+  --color-navy-800: #142846;
+  --color-navy-900: #0b1b33;
+  --color-ivory: #fbf7f0;
+  --color-sand: #f4ecdf;
+  --color-sand-200: #e8dac4;
 
   
 
@@ -59,7 +74,7 @@
 
 /* Button gradient: same brand orange, deep enough that white button text passes WCAG AA */
 @utility bg-grad-cta {
-  background-image: linear-gradient(135deg, #b83700 0%, #c93c00 50%, #d24506 100%);
+  background-image: linear-gradient(135deg, #fdab3d 0%, #fb923c 55%, #f9821f 100%);
 }
 
 @utility bg-grad-orange {
@@ -118,7 +133,7 @@
 .section-eyebrow {
   display: inline-flex; align-items: center; gap: .5rem;
   font-size: .75rem; font-weight: 700; letter-spacing: .15em;
-  text-transform: uppercase; color: #c93c00; margin-bottom: .75rem;
+  text-transform: uppercase; color: #fb923c; margin-bottom: .75rem;
 }
 .section-eyebrow::before { content: ''; display: block; width: 2rem; height: 2px; background: #f97316; }
 
@@ -212,7 +227,7 @@ html:not(.aos-ready) [data-aos] { animation: aos-fallback .6s ease 2.5s forwards
 @keyframes marquee-ltr { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 @keyframes marquee-rtl { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
 .direction-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 2px 8px; border-radius: 20px; opacity: .7; }
-.direction-badge.ltr { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+.direction-badge.ltr { background: #fff7ed; color: #f97316; border: 1px solid #fed7aa; }
 .direction-badge.rtl { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
 .title-year { font-family: var(--font-display); }
 @media (max-width: 768px) {
@@ -223,14 +238,14 @@ html:not(.aos-ready) [data-aos] { animation: aos-fallback .6s ease 2.5s forwards
 #event-hero { height: clamp(260px, 36vw, 460px); }
 .nob-row { display: grid; grid-template-columns: 1fr; gap: .25rem 1.5rem; }
 @media (min-width: 640px) { .nob-row { grid-template-columns: 130px 1fr; align-items: baseline; } }
-.nob-label { font-weight: 700; color: #c2410c; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
+.nob-label { font-weight: 700; color: #f97316; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
 .nob-value { color: #374151; font-size: .875rem; }
 .prose-event p { margin-bottom: 1rem; line-height: 1.75; color: #4b5563; }
 .prose-event h2, .prose-event h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #111827; margin: 1.5rem 0 .75rem; }
 .prose-event ul { list-style: disc; padding-left: 1.25rem; color: #4b5563; margin-bottom: 1rem; }
 .prose-event ol { list-style: decimal; padding-left: 1.25rem; color: #4b5563; margin-bottom: 1rem; }
 .prose-event ul li, .prose-event ol li { margin-bottom: .375rem; line-height: 1.7; }
-.prose-event a { color: #c93c00; text-decoration: underline; }
+.prose-event a { color: #fb923c; text-decoration: underline; }
 .prose-event img { max-width: 100%; border-radius: .75rem; margin: 1rem 0; }
 
 .event-gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
@@ -295,8 +310,8 @@ html:not(.aos-ready) [data-aos] { animation: aos-fallback .6s ease 2.5s forwards
 .blog-content ul { list-style: disc; }
 .blog-content ol { list-style: decimal; }
 .blog-content li { margin-bottom: .4em; line-height: 1.7; }
-.blog-content a { color: #c93c00; text-decoration: underline; }
-.blog-content a:hover { color: #c2410c; }
+.blog-content a { color: #fb923c; text-decoration: underline; }
+.blog-content a:hover { color: #f97316; }
 .blog-content blockquote { border-left: 4px solid #ea580c; padding-left: 1.25em; margin: 1.5em 0; font-style: italic; color: #6b7280; }
 .blog-content img { max-width: 100%; border-radius: .75rem; margin: 1.5em auto; display: block; }
 .blog-content table { width: 100%; border-collapse: collapse; margin-bottom: 1.5em; }
@@ -332,10 +347,10 @@ html:not(.aos-ready) [data-aos] { animation: aos-fallback .6s ease 2.5s forwards
 .legal-content li { margin: .125rem 0; }
 .legal-content a { color: #2563eb; text-decoration: underline; }
 .rich-text p + p { margin-top: 1.25rem; }
-.rich-text a { font-weight: 600; color: #c93c00; text-decoration: underline; text-decoration-color: #fed7aa; text-underline-offset: 2px; }
+.rich-text a { font-weight: 600; color: #fb923c; text-decoration: underline; text-decoration-color: #fed7aa; text-underline-offset: 2px; }
 .rich-text a:hover { text-decoration-color: #f97316; }
 .rich-text strong { font-weight: 600; }
-.rich-text.strong-orange strong { color: #c93c00; }
+.rich-text.strong-orange strong { color: #fb923c; }
 .rich-text.strong-dark strong { color: #0f172a; }
 
 /* ════════════════════════════════════════════════════════════════
@@ -348,7 +363,7 @@ html:not(.aos-ready) [data-aos] { animation: aos-fallback .6s ease 2.5s forwards
 .admin-prose ul { list-style: disc; padding-left: 1.4em; }
 .admin-prose ol { list-style: decimal; padding-left: 1.4em; }
 .admin-prose blockquote { border-left: 3px solid #ea580c; padding-left: 1em; color: #64748b; font-style: italic; }
-.admin-prose a { color: #c93c00; text-decoration: underline; }
+.admin-prose a { color: #fb923c; text-decoration: underline; }
 .admin-prose img { max-width: 100%; border-radius: .5rem; }
 .admin-prose img.ProseMirror-selectednode { outline: 3px solid #fb923c; }
 .admin-prose p.is-editor-empty:first-child::before { content: 'Start writing…'; color: #94a3b8; float: left; height: 0; pointer-events: none; }
@@ -405,3 +420,100 @@ html:not(.aos-ready) [data-aos] { animation: aos-fallback .6s ease 2.5s forwards
     scroll-behavior: auto !important;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   FOOTER SCENE — moving boats, waves, gulls (see FooterScene.tsx)
+   ════════════════════════════════════════════════════════════════ */
+.footer-scene .fs-drift { animation: fs-drift var(--dur, 90s) linear var(--delay, 0s) infinite; }
+.footer-scene .fs-drift-rev { animation-direction: reverse; }
+@keyframes fs-drift { from { transform: translateX(-320px); } to { transform: translateX(1760px); } }
+
+.footer-scene .fs-bob { transform-box: fill-box; transform-origin: 50% 100%; animation: fs-bob var(--bob, 5s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes fs-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2.5px) rotate(-1.6deg); }
+  50% { transform: translateY(0.5px) rotate(0.4deg); }
+  75% { transform: translateY(-1.5px) rotate(1.4deg); }
+}
+
+.footer-scene .fs-wave { animation: fs-wave var(--dur, 30s) linear infinite; }
+.footer-scene .fs-wave-rev { animation-direction: reverse; }
+@keyframes fs-wave { from { transform: translateX(0); } to { transform: translateX(-1440px); } }
+
+.footer-scene .fs-shimmer { animation: fs-shimmer 6s ease-in-out var(--delay, 0s) infinite; opacity: .35; }
+@keyframes fs-shimmer { 0%, 100% { opacity: .1; transform: translateX(-12px); } 50% { opacity: .5; transform: translateX(12px); } }
+
+.footer-scene .fs-glint { animation: fs-glint 3.6s ease-in-out var(--delay, 0s) infinite; }
+@keyframes fs-glint { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.82); } }
+.footer-scene .fs-glint { transform-box: fill-box; transform-origin: center; }
+
+.footer-scene .fs-cloud { animation: fs-cloud var(--dur, 180s) linear var(--delay, 0s) infinite; }
+@keyframes fs-cloud { from { transform: translateX(-200px); } to { transform: translateX(1640px); } }
+
+.footer-scene .fs-gull { animation: fs-gull var(--dur, 80s) linear var(--delay, 0s) infinite; }
+@keyframes fs-gull { from { transform: translate(-60px, 0); } 50% { transform: translate(720px, -18px); } to { transform: translate(1500px, 6px); } }
+.footer-scene .fs-flap { transform-box: fill-box; transform-origin: center; animation: fs-flap .9s ease-in-out var(--delay, 0s) infinite; }
+@keyframes fs-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-.35); } }
+
+.footer-scene .fs-sun { transform-box: fill-box; transform-origin: center; animation: fs-sun 8s ease-in-out infinite; }
+@keyframes fs-sun { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.03); opacity: 1; } }
+.footer-scene .fs-beacon { animation: fs-beacon 2.4s ease-in-out infinite; }
+@keyframes fs-beacon { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* Reduced motion: freeze everything where it is (boats stay spread across the bay) */
+@media (prefers-reduced-motion: reduce) {
+  .footer-scene * { animation-play-state: paused !important; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PAGE-LOAD SPLASH (SplashLoader.tsx) — rising waves + splash
+   ════════════════════════════════════════════════════════════════ */
+.splash {
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #fffaf3 0%, #fbf3e6 55%, #f6e7d2 100%);
+  display: flex; align-items: center; justify-content: center;
+  /* Safety net: hide even if JavaScript never runs */
+  animation: splash-fallback .4s ease 4.5s forwards;
+}
+@keyframes splash-fallback { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.splash-center { position: relative; z-index: 2; text-align: center; transform: translateY(-6vh); transition: opacity .35s ease, transform .5s ease; }
+.splash-logo { height: 92px; width: auto; margin: 0 auto; animation: splash-float 2.4s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(11,27,51,.15)); }
+@keyframes splash-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+.splash-name { margin-top: 14px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: #0b1b33; letter-spacing: .01em; }
+.splash-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.splash-dots span { width: 7px; height: 7px; border-radius: 999px; background: #fb923c; animation: splash-dot 1s ease-in-out infinite; }
+.splash-dots span:nth-child(2) { animation-delay: .15s; }
+.splash-dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes splash-dot { 0%, 100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(-6px); opacity: 1; } }
+
+.splash-sea { position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; z-index: 1; animation: splash-rise 1.4s cubic-bezier(.22,.8,.3,1) forwards; }
+@keyframes splash-rise { from { height: 0; } to { height: 30vh; } }
+.splash-wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; }
+.splash-wave path { vector-effect: non-scaling-stroke; }
+.splash-wave-3 { fill: #ffd7a8; bottom: 22px; animation: splash-roll 7s linear infinite reverse; }
+.splash-wave-2 { fill: #fdb067; bottom: 10px; opacity: .9; animation: splash-roll 5s linear infinite; }
+.splash-wave-1 { fill: #fb923c; animation: splash-roll 3.6s linear infinite; }
+@keyframes splash-roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.splash-drops span { position: absolute; top: 18px; width: 9px; height: 9px; border-radius: 50% 50% 50% 0; background: #fdba74; opacity: 0; transform: rotate(-45deg); }
+
+/* Leaving: the sea surges over the screen with a splash, then everything fades into the page */
+.splash-leave { animation: splash-out .45s ease .6s forwards; }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+.splash-leave .splash-center { opacity: 0; transform: translateY(-12vh) scale(.96); }
+.splash-leave .splash-sea { animation: splash-surge .75s cubic-bezier(.6,0,.3,1) forwards; }
+@keyframes splash-surge { from { height: 30vh; } to { height: 125vh; } }
+.splash-leave .splash-drops span { animation: splash-drop .7s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes splash-drop {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-45deg) scale(.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(-45deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash, .splash * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .splash-sea { height: 25vh; }
+}
+
+/* Fixed header: keep anchored sections (menu links like /events#gallery) clear of it */
+section[id], [id="apply"], [id="openings"] { scroll-margin-top: 96px; }

@@ -95,7 +95,7 @@ export default async function ContactPage() {
       <PageHero eyebrow={c.heroEyebrow} title={c.heroTitle} text={c.heroText} image="/assets/images/contents/home_4.jpg" />
 
       {/* MAIN CONTENT */}
-      <section className="py-16 md:py-20 bg-orange-50/50">
+      <section className="py-16 md:py-20 bg-sand">
         <div className="max-w-7xl mx-auto px-6">
           <ContactTabs sidebar={<Sidebar c={c} marketingEmail={site.marketingEmail} />} formTitle={c.formTitle} formText={c.formText} />
         </div>

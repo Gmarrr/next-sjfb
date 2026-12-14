@@ -3,6 +3,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ScrollAnimations from '@/components/layout/ScrollAnimations';
 import LiveRefresh from '@/components/layout/LiveRefresh';
+import SplashLoader from '@/components/layout/SplashLoader';
 import { LegalModalProvider } from '@/components/layout/LegalModals';
 import { getContent } from '@/lib/content/get';
 
@@ -20,9 +21,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} />
       </noscript>
       <LegalModalProvider legal={legal}>
+        <SplashLoader logo={site.logo} />
         <a href="#content" className="skip-link">Skip to main content</a>
         <Header logo={site.logo} cta={site.headerCta} />
-        <main id="content" tabIndex={-1} className="outline-none">{children}</main>
+        <main id="content" tabIndex={-1} className="outline-none bg-ivory">{children}</main>
         <Footer site={site} />
       </LegalModalProvider>
       <ScrollAnimations />

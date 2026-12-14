@@ -121,7 +121,7 @@ function SplitterRow({ panels, rowIndex }: { panels: [string, number][]; rowInde
 export default function PhotoMosaic({ photos, badge, title }: { photos: string[]; badge: string; title: string }) {
   const rows = useMemo(() => buildRows(photos), [photos]);
   return (
-    <section className="relative overflow-hidden bg-white dot-grid" id="mosaic-section">
+    <section className="relative overflow-hidden bg-ivory dot-grid" id="mosaic-section">
       <div className="pointer-events-none absolute top-1/3 -right-24 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(251,146,60,.09)_0%,transparent_70%)]" aria-hidden="true" />
       <div className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-10" data-aos="fade-up">
@@ -129,7 +129,7 @@ export default function PhotoMosaic({ photos, badge, title }: { photos: string[]
             <span className="pulse-dot w-2 h-2 rounded-full bg-orange-500 shrink-0" />
             {badge}
           </div>
-          <h2 className="ff-display text-3xl lg:text-4xl font-bold text-slate-900 leading-tight">
+          <h2 className="ff-display text-3xl lg:text-4xl font-bold text-navy-900 leading-tight">
             <RichTitle text={title} />
           </h2>
         </div>

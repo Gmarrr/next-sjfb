@@ -66,7 +66,7 @@ export default function ApplyForm({ roles, title, text }: { roles: ApplyRole[]; 
 
   return (
     <div className="bg-white rounded-3xl border border-orange-100 p-6 sm:p-8 shadow-[0_20px_50px_-24px_rgba(234,88,12,.35)]">
-      <h3 className="font-display text-xl font-bold text-slate-900 mb-1">{title}</h3>
+      <h3 className="font-display text-xl font-bold text-navy-900 mb-1">{title}</h3>
       <p className="text-sm text-slate-600 mb-6">{text}</p>
 
       <div aria-live="polite">

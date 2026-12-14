@@ -32,7 +32,7 @@ function JobCard({ j }: { j: JobRow }) {
     <article id={`job-${j.job_slug}`} className="scroll-mt-28 rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-sm shadow-orange-900/5 transition hover:shadow-lg hover:shadow-orange-900/10" data-aos="fade-up">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900">{j.job_title}</h3>
+          <h3 className="font-display text-xl sm:text-2xl font-bold text-navy-900">{j.job_title}</h3>
           {meta.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
               {meta.map((m) => <li key={m.text} className="inline-flex items-center gap-1.5">{m.icon}{m.text}</li>)}
@@ -108,7 +108,7 @@ export default async function CareersPage() {
       </PageHero>
 
       {/* OPEN POSITIONS */}
-      <section className="py-20 md:py-24 bg-white" id="openings">
+      <section className="py-20 md:py-24 bg-ivory scroll-mt-24" id="openings">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={c.openingsEyebrow} title={c.openingsTitle} text={c.openingsText} center className="mb-12" />
           {jobs.length > 0 ? (
@@ -116,7 +116,7 @@ export default async function CareersPage() {
           ) : (
             <div className="rounded-3xl border border-dashed border-orange-200 bg-orange-50/40 px-6 py-12 text-center" data-aos="fade-up">
               <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-grad-orange text-white"><Brief /></span>
-              <h3 className="font-display text-xl font-bold text-slate-900">{c.noOpeningsTitle}</h3>
+              <h3 className="font-display text-xl font-bold text-navy-900">{c.noOpeningsTitle}</h3>
               <p className="mx-auto mt-2 max-w-xl text-slate-600">{c.noOpeningsText}</p>
               <a href="#apply" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-orange-600 px-6 text-sm font-semibold text-white hover:bg-orange-700">Send a general application</a>
             </div>
@@ -125,7 +125,7 @@ export default async function CareersPage() {
       </section>
 
       {/* WHY WORK WITH US */}
-      <section className="py-20 md:py-24 bg-orange-50/60 border-y border-orange-100">
+      <section id="why-work" className="py-20 md:py-24 bg-sand border-y border-sand-200 scroll-mt-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <CareerPanel c={c} hrEmail={site.hrEmail} />
           {c.perks.length > 0 && (
@@ -147,7 +147,7 @@ export default async function CareersPage() {
       </section>
 
       {/* APPLY */}
-      <section className="py-20 md:py-24 bg-white scroll-mt-20" id="apply">
+      <section className="py-20 md:py-24 bg-ivory scroll-mt-20" id="apply">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <SectionHeading eyebrow={c.applyEyebrow} title={c.applyTitle} center className="mb-10" />
           <Suspense fallback={<div className="h-[720px] rounded-3xl bg-orange-50/60 animate-pulse" />}>
